@@ -1,0 +1,20 @@
+name: Interest rate history (one-off, for carry research)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p research2/rates
+          for id in IRSTCI01USM156N IRSTCI01EZM156N IRSTCI01GBM156N IRSTCI01JPM156N IRSTCI01AUM156N IRSTCI01CAM156N IRSTCI01CHM156N IRSTCI01NZM156N; do
+            curl -fsSL --retry 3 -A "Mozilla/5.0" "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$id" -o research2/rates/$id.csv || echo "fail $id"
+            sleep 2
+          done
+          ls -la research2/rates; head -3 research2/rates/*.csv
+          git config user.name "ctm-bot"; git config user.email "ctm-bot@users.noreply.github.com"
+          git add research2/rates; git diff --cached --quiet || git commit -m "rates history"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done

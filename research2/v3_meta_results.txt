@@ -1,0 +1,12 @@
+(a) Average R by win-probability bin (50+ pip candidates, all years):
+   top  10.0% ..  2.0%: n   4897  win  38.6%  avgR -0.093
+   top   2.0% ..  0.5%: n    917  win  44.7%  avgR +0.067
+   top   0.5% ..  0.1%: n    244  win  55.3%  avgR +0.334
+   top   0.1% ..  0.0%: n     59  win  54.2%  avgR +0.318
+
+(b)/(c) v3-50 trades 2022-2026 (meta model trained only on earlier years):
+   v3-50 as is             trades  192  win  49.5%  avg R/trade +0.179  total  +34.3R  t +1.98
+   meta filter (skip weak) trades   91  win  57.1%  avg R/trade +0.369  total  +33.6R  t +2.83
+   meta filter (only weak) trades   83  win  42.2%  avg R/trade +0.001  total   +0.1R  t +0.01
+   confidence sizing 1.5/0.5 trades  192  win  49.5%  avg R/trade +0.264  total  +50.7R  t +2.64
+   size by v3 p 1.5/0.5    trades  192  win  49.5%  avg R/trade +0.225  total  +43.2R  t +2.22
