@@ -1,6 +1,6 @@
 # CTM crypto paper trading (experimental)
 
-Started 2026-11-15 18:50 UTC · last run 2026-11-29 18:11 UTC
+Started 2026-11-15 18:50 UTC · last run 2026-11-29 18:17 UTC
 
 | Metric | Value |
 |---|---|
