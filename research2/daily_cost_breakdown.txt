@@ -1,0 +1,6 @@
+Sharpe by group, gross vs net (2016-2026). gross = no costs; +spread; +spread+financing
+T1 TSMOM 12m       | Forex 15: -0.05 / -0.11 / -0.71 | Gold+Silver: +0.46 / +0.41 / +0.20 | BTC+ETH: +0.84 / +0.50 / +0.31
+T2 TSMOM blend     | Forex 15: -0.25 / -0.37 / -0.84 | Gold+Silver: +0.47 / +0.37 / +0.21 | BTC+ETH: +1.17 / +0.60 / +0.44
+T3 MA 50/200       | Forex 15: -0.11 / -0.13 / -0.73 | Gold+Silver: +0.45 / +0.42 / +0.21 | BTC+ETH: +0.69 / +0.57 / +0.37
+T4 Donchian 55/20  | Forex 15: -0.46 / -0.49 / -0.94 | Gold+Silver: +0.18 / +0.15 / -0.01 | BTC+ETH: +0.84 / +0.59 / +0.44
+T6 Ichimoku        | Forex 15: -0.26 / -0.37 / -0.91 | Gold+Silver: +0.49 / +0.41 / +0.23 | BTC+ETH: +1.12 / +0.56 / +0.39

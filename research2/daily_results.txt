@@ -1,0 +1,78 @@
+Portfolio of all 19 markets (forex 15 pairs, gold, silver, BTC, ETH), 2016-2026, net of spread + financing, 10% vol per market
+
+strategy               ann %  vol %  Sharpe  maxDD %   per-year return %
+T1 TSMOM 12m            -2.0    4.8   -0.42    -32.1   {2016: -5.8, 2017: -4.5, 2018: -6.6, 2019: -7.2, 2020: 8.1, 2021: 0.6, 2022: 2.9, 2023: -10.4, 2024: -2.2, 2025: 1.8, 2026: -7.6}
+T2 TSMOM blend          -1.4    3.7   -0.38    -22.6   {2016: -6.0, 2017: -1.2, 2018: -3.8, 2019: -3.9, 2020: 8.4, 2021: -0.3, 2022: 3.6, 2023: -8.4, 2024: -5.7, 2025: -0.2, 2026: -4.4}
+T3 MA 50/200            -1.9    4.8   -0.39    -31.9   {2016: 0.8, 2017: -4.0, 2018: -4.7, 2019: -3.4, 2020: 5.2, 2021: -1.8, 2022: 3.6, 2023: -10.3, 2024: -9.1, 2025: -1.4, 2026: -3.5}
+T4 Donchian 55/20       -2.1    4.0   -0.53    -29.6   {2016: -5.6, 2017: -4.7, 2018: -1.9, 2019: -3.1, 2020: 6.6, 2021: -1.3, 2022: -1.3, 2023: -6.4, 2024: -6.1, 2025: -1.8, 2026: -6.7}
+T5 Mean reversion       -3.0    2.9   -1.05    -38.9   {2016: -20.7, 2017: -4.6, 2018: -1.6, 2019: -0.8, 2020: -6.4, 2021: -1.1, 2022: -3.9, 2023: -1.0, 2024: -6.6, 2025: 1.4, 2026: -1.8}
+T6 Ichimoku             -1.8    4.6   -0.39    -27.0   {2016: -5.7, 2017: -4.8, 2018: -1.4, 2019: -1.5, 2020: 6.4, 2021: -1.9, 2022: -0.5, 2023: -4.7, 2024: -6.9, 2025: -0.5, 2026: -6.3}
+
+Per-market Sharpe (2016-2026):
+        T1 TSMOM 12m  T2 TSMOM blend  T3 MA 50/200  T4 Donchian 55/20  T5 Mean reversion  T6 Ichimoku
+AUDJPY         -0.25           -0.23          0.03               0.02              -0.31         0.01
+AUDUSD         -0.34           -0.47         -0.37              -0.54               0.21        -0.45
+BTCUSD          0.70            0.60          0.43               0.17              -1.06         0.54
+CADJPY         -0.38           -0.34         -0.41              -0.14              -0.09        -0.41
+ETHUSD         -0.16            0.12          0.21               0.56              -1.34         0.15
+EURAUD         -0.33           -0.39         -0.08              -0.47              -0.32        -0.56
+EURCAD         -0.43           -0.69         -0.48              -0.65              -0.07        -0.93
+EURGBP         -0.58           -0.74         -0.24              -0.92               0.07        -0.84
+EURJPY          0.06           -0.22          0.01              -0.47               0.23        -0.36
+EURUSD         -0.35           -0.33         -0.22              -0.71              -0.09        -0.33
+GBPAUD         -0.23           -0.35         -0.48              -0.31              -0.17        -0.32
+GBPJPY          0.07           -0.25         -0.16              -0.38              -0.32        -0.25
+GBPUSD         -0.29           -0.31         -0.26              -0.60               0.07        -0.33
+NZDUSD         -0.26           -0.47         -0.77              -0.63              -0.31        -0.41
+USDCAD         -1.00           -0.75         -0.68              -0.51              -0.46        -0.63
+USDCHF         -0.25           -0.50         -0.80              -0.38              -0.15        -0.61
+USDJPY         -0.43           -0.22         -0.24              -0.09               0.11        -0.08
+XAGUSD          0.04           -0.13         -0.13              -0.37              -0.38         0.06
+XAUUSD          0.32            0.49          0.49               0.36              -0.51         0.35
+/home/claude/ctm-ml-papertrader-/research2/daily_strategies.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  by_year.append(pd.concat(cols, axis=1).mean(axis=1))
+/home/claude/ctm-ml-papertrader-/research2/daily_strategies.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  by_year.append(pd.concat(cols, axis=1).mean(axis=1))
+/home/claude/ctm-ml-papertrader-/research2/daily_strategies.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  by_year.append(pd.concat(cols, axis=1).mean(axis=1))
+/home/claude/ctm-ml-papertrader-/research2/daily_strategies.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  by_year.append(pd.concat(cols, axis=1).mean(axis=1))
+/home/claude/ctm-ml-papertrader-/research2/daily_strategies.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  by_year.append(pd.concat(cols, axis=1).mean(axis=1))
+/home/claude/ctm-ml-papertrader-/research2/daily_strategies.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  by_year.append(pd.concat(cols, axis=1).mean(axis=1))
+/home/claude/ctm-ml-papertrader-/research2/daily_strategies.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  by_year.append(pd.concat(cols, axis=1).mean(axis=1))
+/home/claude/ctm-ml-papertrader-/research2/daily_strategies.py:85: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  by_year.append(pd.concat(cols, axis=1).mean(axis=1))
+
+Walk-forward PER-MARKET selection (pick best of T1-T6 per market on the previous 3 years, trade next year), 2019-2026:
+per-market pick         -1.5    3.3   -0.45    -21.4   {2019: -3.4, 2020: 5.7, 2021: -0.8, 2022: -1.7, 2023: -10.1, 2024: -3.2, 2025: -0.1, 2026: -3.3}
+same for all: T1        -1.2    4.5   -0.27    -22.0
+same for all: T2        -1.0    3.7   -0.26    -19.2
+same for all: T3        -1.8    4.7   -0.39    -26.0
+same for all: T4        -1.8    3.9   -0.45    -26.4
+same for all: T5        -1.8    2.8   -0.63    -21.2
+same for all: T6        -1.4    4.6   -0.30    -25.1
+
+Picks per year:
+       2019 2020 2021 2022 2023 2024 2025 2026
+AUDJPY   T5   T5   T1   T6   T6   T3   T3   T4
+AUDUSD   T5   T5   T1   T2   T1   T5   T5   T5
+BTCUSD   T3   T3   T4   T6   T1   T2   T1   T2
+CADJPY   T4   T5   T5   T5   T4   T4   T4   T5
+ETHUSD   T3   T4   T4   T4   T1   T1   T1   T4
+EURAUD   T5   T3   T3   T3   T4   T5   T5   T3
+EURCAD   T5   T5   T5   T5   T5   T5   T5   T5
+EURGBP   T5   T5   T5   T5   T5   T5   T5   T3
+EURJPY   T3   T5   T5   T5   T5   T5   T1   T3
+EURUSD   T6   T3   T3   T1   T1   T5   T5   T5
+GBPAUD   T6   T5   T5   T5   T5   T5   T1   T1
+GBPJPY   T3   T6   T6   T4   T1   T1   T1   T5
+GBPUSD   T5   T6   T6   T4   T3   T3   T6   T5
+NZDUSD   T5   T6   T4   T4   T1   T3   T1   T5
+USDCAD   T6   T5   T3   T4   T4   T5   T5   T5
+USDCHF   T5   T5   T4   T1   T4   T4   T5   T1
+USDJPY   T5   T5   T5   T5   T3   T4   T2   T4
+XAGUSD   T3   T1   T4   T6   T6   T5   T5   T1
+XAUUSD   T6   T3   T3   T3   T3   T1   T1   T1
