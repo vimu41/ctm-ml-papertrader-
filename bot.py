@@ -18,6 +18,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 MIN_PIPS = float(os.environ.get('CTM_MIN_PIPS', '0'))
 DATA = os.path.join(ROOT, os.environ.get('CTM_DATA', 'data'))
 SUMMARY_DIR = os.path.dirname(DATA) if os.environ.get('CTM_DATA') else ROOT
+# v3-50 Meta variant (CTM_META=1): a second model (model_v3_meta.json) scores each v3-50 signal and the bot skips the
+# weaker half. Walk-forward 2022-2026: 91 trades, win 57.1%, +0.37R/trade (plain v3-50 on the same years: +0.18R).
+META = None
+if os.environ.get('CTM_META') == '1':
+    META = json.load(open(os.path.join(ROOT, 'model_v3_meta.json')))
 PIP = lambda s: 0.01 if 'JPY' in s else 0.1 if s == 'XAUUSD' else 0.01 if s == 'XAGUSD' else 0.0001
 SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'USDCHF', 'EURJPY', 'GBPJPY', 'EURGBP',
            'XAUUSD', 'XAGUSD', 'AUDJPY', 'EURAUD', 'GBPAUD', 'CADJPY']
@@ -171,6 +176,7 @@ def run(feed, now):
                 elif sym in state['open']: action = 'skip_has_pos'
                 elif wc.get(bw, 0) >= MAX_PER_WEEK: action = 'skip_week_cap'
                 elif len(state['open']) >= MAX_OPEN: action = 'skip_max_open'
+                elif META and prob(META['M'], xv + [best]) < META['threshold']: action = f"skip_meta_weak {prob(META['M'], xv + [best]):.3f}"
                 elif not nxt: action = 'skip_no_next_bar'
                 else:
                     e = nxt[0]['o']; a = F['atr']
@@ -200,6 +206,7 @@ def write_summary(state):
     for r in R:
         eq += r; peak = max(peak, eq); dd = min(dd, eq - peak)
     title = f'CTM ML v3-{MIN_PIPS:.0f} (targets of {MIN_PIPS:.0f}+ pips only)' if MIN_PIPS else 'CTM ML v3'
+    if META: title += ' + Meta filter (weaker half of signals skipped)'
     lines = [f'# {title} paper trading - live forward test (risk 1 ATR, target 1.5 ATR)', '',
              f'Started {state["started"]} UTC · last run {state.get("last_run", "-")} UTC', '',
              '| Metric | Value |', '|---|---|',

@@ -36,10 +36,23 @@ def bot(name, folder, backtest_r, threshold, two_sided, prob=False):
 whales = rows(os.path.join(ROOT, 'crypto', 'data', 'whales.csv'))
 lw = {}
 for w in whales: lw[w['symbol']] = w
+def trend():
+    f = os.path.join(ROOT, 'trend', 'data'); st = json.load(open(os.path.join(f, 'state.json'))) if os.path.exists(os.path.join(f, 'state.json')) else {}
+    eq = rows(os.path.join(f, 'equity.csv')); pos = rows(os.path.join(f, 'positions.csv'))
+    last = {}
+    for r in pos: last[r['market']] = r
+    daily = {}
+    for r in eq: daily[r['date']] = float(r['balance_after'])
+    return {'name': 'Gold + Crypto daily trend (XAU, XAG, BTC, ETH)', 'balance': st.get('balance', 10000), 'started': st.get('started'),
+            'last_run': st.get('last_run'), 'positions': list(last.values()), 'equity': [{'t': k, 'bal': v} for k, v in sorted(daily.items())]}
+
+
 out = {'built_utc': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M'),
        'forex': bot('Forex ML v3 (H1, 15 pairs, $2 risk : $3 target)', os.path.join(ROOT, 'data'), 0.03, 0.48, True, prob=True),
        'forex_v2': bot('Forex ML v2 (H1, 15 pairs, 2:1, original model)', os.path.join(ROOT, 'fx_v2', 'data'), 0.12, 0.10, True),
        'forex_v3_50': bot('Forex ML v3-50 (v3 rule, targets of 50+ pips only)', os.path.join(ROOT, 'fx_v3_50', 'data'), 0.19, 0.46, True, prob=True),
+       'forex_v3_50_meta': bot('Forex ML v3-50 Meta (v3-50 + meta filter, weaker half skipped)', os.path.join(ROOT, 'fx_v3_50_meta', 'data'), 0.37, 0.46, True, prob=True),
+       'trend': trend(),
        'deriv': bot('Deriv CV 01 (ICT OTE, 10 volatility indices)', os.path.join(ROOT, 'deriv', 'data'), 0.14, 0.62, True, prob=True),
        'crypto': bot('Crypto ML (1h, 10 coins, long only)', os.path.join(ROOT, 'crypto', 'data'), 0.07, 0.20, False),
        'whales': list(lw.values()), 'whale_history': whales[-240:]}

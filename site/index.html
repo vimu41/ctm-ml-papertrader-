@@ -61,6 +61,8 @@ svg text{fill:var(--mute);font:11px "IBM Plex Mono",monospace}
     <button role="tab" data-tab="forex" aria-selected="false">Forex v3</button>
     <button role="tab" data-tab="forex2" aria-selected="false">Forex v2</button>
     <button role="tab" data-tab="forex50" aria-selected="false">Forex v3-50</button>
+    <button role="tab" data-tab="forex50m" aria-selected="false">v3-50 Meta</button>
+    <button role="tab" data-tab="trend" aria-selected="false">Gold+Crypto Trend</button>
     <button role="tab" data-tab="deriv" aria-selected="false">Deriv CV 01</button>
     <button role="tab" data-tab="crypto" aria-selected="false">Crypto bot</button>
   </nav>
@@ -70,6 +72,8 @@ svg text{fill:var(--mute);font:11px "IBM Plex Mono",monospace}
   <section id="forex" class="hidden"></section>
   <section id="forex2" class="hidden"></section>
   <section id="forex50" class="hidden"></section>
+  <section id="forex50m" class="hidden"></section>
+  <section id="trend" class="hidden"></section>
   <section id="deriv" class="hidden"></section>
   <section id="crypto" class="hidden"></section>
   <p class="note">Paper trades only: no real or demo orders. Forex v3: risk 1×ATR, target 1.5×ATR, max 10 trades a week, Deriv public prices, spread deducted, no trades from 20:00–22:00 UTC bars. Forex v2 (original 2:1 model, predicted R Earlier v2 journal kept in data/v2_archive.gt; 0.10) runs alongside for comparison. Crypto: Binance public prices, 0.2% round-trip cost deducted, long only. R = result in units of the amount risked (0.25% of balance, about $25).</p>
@@ -167,7 +171,7 @@ function botView(b, color, twoSided, extra = '') {
 }
 function compareView(d) {
   const row = (label, b, color) => { const s = stats(b); return `<tr><td><span style="color:${color}">●</span> ${esc(label)}</td><td class="num">${money(b.balance)}</td><td class="num">${s.n}</td><td class="num">${s.win == null ? '–' : s.win.toFixed(0) + '%'}</td><td class="num">${s.avg == null ? '–' : f2(s.avg)}</td><td class="num">${f2(b.backtest_r)}</td><td class="num">${s.dd.toFixed(2)}R</td><td class="num">${b.open.length}</td><td>${esc(ageText(b.last_run))}</td></tr>`; };
-  return `<div class="card"><h2>Head to head</h2><div class="scroll"><table><tr><th>Bot</th><th class="num">Balance</th><th class="num">Trades</th><th class="num">Win %</th><th class="num">Avg R</th><th class="num">Backtest R</th><th class="num">Drawdown</th><th class="num">Open</th><th>Last run</th></tr>${row(d.forex.name, d.forex, 'var(--fx)')}${d.forex_v2 ? row(d.forex_v2.name, d.forex_v2, '#8a63d2') : ''}${d.forex_v3_50 ? row(d.forex_v3_50.name, d.forex_v3_50, '#e0b341') : ''}${d.deriv ? row(d.deriv.name, d.deriv, '#26c6da') : ''}${row(d.crypto.name, d.crypto, 'var(--cr)')}</table></div></div>
+  return `<div class="card"><h2>Head to head</h2><div class="scroll"><table><tr><th>Bot</th><th class="num">Balance</th><th class="num">Trades</th><th class="num">Win %</th><th class="num">Avg R</th><th class="num">Backtest R</th><th class="num">Drawdown</th><th class="num">Open</th><th>Last run</th></tr>${row(d.forex.name, d.forex, 'var(--fx)')}${d.forex_v2 ? row(d.forex_v2.name, d.forex_v2, '#8a63d2') : ''}${d.forex_v3_50 ? row(d.forex_v3_50.name, d.forex_v3_50, '#e0b341') : ''}${d.forex_v3_50_meta ? row(d.forex_v3_50_meta.name, d.forex_v3_50_meta, '#ff7a45') : ''}${d.deriv ? row(d.deriv.name, d.deriv, '#26c6da') : ''}${row(d.crypto.name, d.crypto, 'var(--cr)')}</table></div></div>
   <div class="card" style="margin-top:12px"><h2>Equity, all bots (cumulative R per closed trade)</h2>${equitySvg([{ pts: d.forex.equity, color: 'var(--fx)' }, { pts: (d.forex_v2 || {equity: []}).equity, color: '#8a63d2' }, { pts: (d.forex_v3_50 || {equity: []}).equity, color: '#e0b341' }, { pts: (d.deriv || {equity: []}).equity, color: '#26c6da' }, { pts: d.crypto.equity, color: 'var(--cr)' }], 1120)}<div class="legend"><span><i style="background:var(--fx)"></i>Forex v3</span><span><i style="background:#8a63d2"></i>Forex v2</span><span><i style="background:#e0b341"></i>Forex v3-50</span><span><i style="background:#26c6da"></i>Deriv CV 01</span><span><i style="background:var(--cr)"></i>Crypto</span></div></div>
   <div class="card" style="margin-top:12px"><h2>Decision rule</h2><div style="color:var(--mute)">After a month (and ideally 30+ trades each), the bot whose average R holds near its backtest number, with a drawdown we can live with, is the one worth a small real-money test. A bot far below its backtest is stopped.</div></div>`;
 }
@@ -177,12 +181,21 @@ fetch('data.json?ts=' + Date.now()).then(r => r.json()).then(d => {
   $('#forex').innerHTML = botView(d.forex, 'var(--fx)', true);
   if (d.forex_v2) $('#forex2').innerHTML = botView(d.forex_v2, '#8a63d2', true);
   if (d.forex_v3_50) $('#forex50').innerHTML = botView(d.forex_v3_50, '#e0b341', true);
+  if (d.forex_v3_50_meta) $('#forex50m').innerHTML = botView(d.forex_v3_50_meta, '#ff7a45', true, '<p class="note">Same signals as v3-50, but a second model scores each one and the bot skips the weaker half. Walk-forward 2022–2026: 91 trades, win 57.1%, +0.37R per trade (plain v3-50 +0.18R). One test only, so this paper run checks it.</p>');
+  if (d.trend) { const t = d.trend, fmt = v => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2 });
+    const eqPts = (t.equity || []).map((e, i) => ({ t: e.t, r: (e.bal - 10000) / 100 }));
+    $('#trend').innerHTML = `<div class="grid kpis"><div class="card kpi"><h2>Paper balance</h2><div class="v">${fmt(t.balance)}</div><div class="s">started ${esc(t.started || '–')}</div></div>
+      <div class="card kpi"><h2>Last run</h2><div class="v" style="font-size:18px">${esc(t.last_run || 'not yet')}</div><div class="s">acts once per new daily bar</div></div></div>
+      <div class="card"><h2>Positions now (weight x budget; budget = 1/4 of balance per market)</h2>${(t.positions || []).length ? '<div class="scroll"><table><tr><th>Market</th><th>Date</th><th class="num">Close</th><th class="num">Trend signal</th><th class="num">Volatility</th><th class="num">Weight</th><th class="num">Position $</th></tr>' +
+        t.positions.map(p => `<tr><td class="mono">${esc(p.market)}</td><td class="mono">${esc(p.date)}</td><td class="num">${esc(p.close)}</td><td class="num ${+p.signal > 0 ? 'pos' : +p.signal < 0 ? 'neg' : ''}">${(+p.signal).toFixed(2)}</td><td class="num">${esc(p.vol_pct)}%</td><td class="num">${(+p.weight).toFixed(3)}</td><td class="num ${+p.notional_usd >= 0 ? 'pos' : 'neg'}">${(+p.notional_usd).toFixed(0)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">Starts after the first daily close.</div>'}</div>
+      <div class="card"><h2>Equity (% vs $10,000)</h2>${eqPts.length > 1 ? equitySvg([{ pts: eqPts, color: '#9ccc65' }], 1120) : '<div class="empty">Needs a few days of data.</div>'}</div>
+      <p class="note">Time-series momentum: signal = average direction of the last 21/63/126/252 days; each market sized to 10% yearly volatility; rebalanced daily; spread and financing included. Backtest 2016–2026: Sharpe ≈ +0.2 gold/silver, ≈ +0.4 BTC/ETH (forex did not work). Trend following has long flat or losing stretches; judge it over months.</p>`; }
   if (d.deriv) { d.deriv.label = 'OTE zone starts at 62% retracement (bar shows retracement of the current swing; trade also needs a confirmation candle)'; $('#deriv').innerHTML = botView(d.deriv, '#26c6da', true, '<p class="note">Live chart, ICT levels and on/off filters: <a href="deriv/" style="color:var(--accent)">Deriv CV 01 Desk</a>. Backtest Nov 2025–Nov 2026: 480 trades, +0.14R after spread and swap (break-even win ~41%). Out-of-sample check (9 indices it never saw): 502 trades, 39.6% win, −0.06R — the edge is most likely luck. Forward checkpoint: 150 trades, needs win > 41% and avg R > 0.</p>'); }
   $('#crypto').innerHTML = botView(d.crypto, 'var(--cr)', false, `<div class="card" style="margin-top:12px"><h2>Whale watch (order book & large trades)</h2>${whalePanel(d.whales)}</div>`);
 }).catch(e => { $('#built').textContent = 'Could not load data.json: ' + e; });
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['compare', 'forex', 'forex2', 'forex50', 'deriv', 'crypto'].forEach(id => $('#' + id).classList.toggle('hidden', id !== b.dataset.tab));
+  ['compare', 'forex', 'forex2', 'forex50', 'forex50m', 'trend', 'deriv', 'crypto'].forEach(id => $('#' + id).classList.toggle('hidden', id !== b.dataset.tab));
 }));
 </script>
 </body>
