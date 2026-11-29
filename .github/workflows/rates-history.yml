@@ -11,7 +11,7 @@ jobs:
       - run: |
           mkdir -p research2/rates
           for id in IRSTCI01USM156N IRSTCI01EZM156N IRSTCI01GBM156N IRSTCI01JPM156N IRSTCI01AUM156N IRSTCI01CAM156N IRSTCI01CHM156N IRSTCI01NZM156N; do
-            curl -fsSL --retry 3 -A "Mozilla/5.0" "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$id" -o research2/rates/$id.csv || echo "fail $id"
+            curl --http1.1 -fsSL --retry 3 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$id" -o research2/rates/$id.csv || echo "fail $id"
             sleep 2
           done
           ls -la research2/rates; head -3 research2/rates/*.csv
