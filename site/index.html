@@ -107,14 +107,14 @@ function kpis(b, color) {
     <div class="card kpi"><h2>Bot health</h2><div class="v" style="font-size:16px">${esc(ageText(b.last_run))}</div><div class="s">${b.bars_week} bars checked in 7 days</div></div>
   </div>`;
 }
-function equitySvg(series, W = 760) {
+function equitySvg(series, W = 760, unit = 'R') {
   const H = 220, P = 40;
   const all = series.flatMap(s => s.pts.map(p => p.r)).concat([0]);
   const n = Math.max(2, ...series.map(s => s.pts.length + 1));
   const lo = Math.min(...all, -1), hi = Math.max(...all, 1);
   const x = i => P + i / (n - 1) * (W - P - 8), y = v => H - 20 - (v - lo) / (hi - lo) * (H - 34);
   let g = '';
-  [lo, 0, hi].forEach(v => g += `<line x1="${P}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="#243040" ${v === 0 ? '' : 'stroke-dasharray="3 4"'}/><text x="4" y="${y(v) + 4}">${v.toFixed(1)}R</text>`);
+  [lo, 0, hi].forEach(v => g += `<line x1="${P}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="#243040" ${v === 0 ? '' : 'stroke-dasharray="3 4"'}/><text x="4" y="${y(v) + 4}">${v.toFixed(1)}${unit}</text>`);
   series.forEach(s => {
     if (!s.pts.length) return;
     const pts = [[x(0), y(0)], ...s.pts.map((p, i) => [x(i + 1), y(p.r)])];
@@ -188,7 +188,7 @@ fetch('data.json?ts=' + Date.now()).then(r => r.json()).then(d => {
       <div class="card kpi"><h2>Last run</h2><div class="v" style="font-size:18px">${esc(t.last_run || 'not yet')}</div><div class="s">acts once per new daily bar</div></div></div>
       <div class="card"><h2>Positions now (weight x budget; budget = 1/4 of balance per market)</h2>${(t.positions || []).length ? '<div class="scroll"><table><tr><th>Market</th><th>Date</th><th class="num">Close</th><th class="num">Trend signal</th><th class="num">Volatility</th><th class="num">Weight</th><th class="num">Position $</th></tr>' +
         t.positions.map(p => `<tr><td class="mono">${esc(p.market)}</td><td class="mono">${esc(p.date)}</td><td class="num">${esc(p.close)}</td><td class="num ${+p.signal > 0 ? 'pos' : +p.signal < 0 ? 'neg' : ''}">${(+p.signal).toFixed(2)}</td><td class="num">${esc(p.vol_pct)}%</td><td class="num">${(+p.weight).toFixed(3)}</td><td class="num ${+p.notional_usd >= 0 ? 'pos' : 'neg'}">${(+p.notional_usd).toFixed(0)}</td></tr>`).join('') + '</table></div>' : '<div class="empty">Starts after the first daily close.</div>'}</div>
-      <div class="card"><h2>Equity (% vs $10,000)</h2>${eqPts.length > 1 ? equitySvg([{ pts: eqPts, color: '#9ccc65' }], 1120) : '<div class="empty">Needs a few days of data.</div>'}</div>
+      <div class="card"><h2>Equity (% vs $10,000)</h2>${eqPts.length > 1 ? equitySvg([{ pts: eqPts, color: '#9ccc65' }], 1120, '%') : '<div class="empty">Needs a few days of data.</div>'}</div>
       <p class="note">Time-series momentum: signal = average direction of the last 21/63/126/252 days; each market sized to 10% yearly volatility; rebalanced daily; spread and financing included. Backtest 2016–2026: Sharpe ≈ +0.2 gold/silver, ≈ +0.4 BTC/ETH (forex did not work). Trend following has long flat or losing stretches; judge it over months.</p>`; }
   if (d.deriv) { d.deriv.label = 'OTE zone starts at 62% retracement (bar shows retracement of the current swing; trade also needs a confirmation candle)'; $('#deriv').innerHTML = botView(d.deriv, '#26c6da', true, '<p class="note">Live chart, ICT levels and on/off filters: <a href="deriv/" style="color:var(--accent)">Deriv CV 01 Desk</a>. Backtest Nov 2025–Nov 2026: 480 trades, +0.14R after spread and swap (break-even win ~41%). Out-of-sample check (9 indices it never saw): 502 trades, 39.6% win, −0.06R — the edge is most likely luck. Forward checkpoint: 150 trades, needs win > 41% and avg R > 0.</p>'); }
   $('#crypto').innerHTML = botView(d.crypto, 'var(--cr)', false, `<div class="card" style="margin-top:12px"><h2>Whale watch (order book & large trades)</h2>${whalePanel(d.whales)}</div>`);
