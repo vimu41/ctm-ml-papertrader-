@@ -59,7 +59,7 @@ def run(feed, now):
     rows_eq, rows_pos = [], []
     for sym, bars in feed.items():
         closed = [b for b in bars if b[0] + 86400 <= now]                 # finished daily bars only
-        if len(closed) < 260: print(sym, 'not enough daily bars', len(closed)); continue
+        if len(closed) < 254: print(sym, 'not enough daily bars', len(closed)); continue
         ts = [b[0] for b in closed]; cl = [b[1] for b in closed]
         last = st['last_day'].get(sym)
         start = ts.index(last) + 1 if last in ts else len(ts) - 1             # first run: just set the position
