@@ -1,6 +1,6 @@
 # CTM ML v3-50 (targets of 50+ pips only) + Meta filter (weaker half of signals skipped) paper trading - live forward test (risk 1 ATR, target 1.5 ATR)
 
-Started 2026-11-29 08:02 UTC · last run 2026-11-30 14:08 UTC
+Started 2026-11-29 08:02 UTC · last run 2026-11-30 14:11 UTC
 
 | Metric | Value |
 |---|---|
