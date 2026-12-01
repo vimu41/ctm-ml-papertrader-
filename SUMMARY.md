@@ -1,6 +1,6 @@
 # CTM ML v3 paper trading - live forward test (risk 1 ATR, target 1.5 ATR)
 
-Started 2026-11-10 04:10 UTC · last run 2026-11-30 23:07 UTC
+Started 2026-11-10 04:10 UTC · last run 2026-12-01 00:07 UTC
 
 | Metric | Value |
 |---|---|
@@ -10,7 +10,13 @@ Started 2026-11-10 04:10 UTC · last run 2026-11-30 23:07 UTC
 | Average R per trade | -0.458 (v3 backtest: about +0.03, win 47%) |
 | Total R | -5.04 |
 | Worst drawdown | -6.49 R |
-| Open trades | 0 |
+| Open trades | 1 |
+
+## Open trades
+
+| Symbol | Side | Entry (UTC) | Entry | SL | TP | Pred |
+|---|---|---|---|---|---|---|
+| AUDUSD | BUY | 2026-12-01 00:00 | 0.66135 | 0.66032 | 0.66290 | 0.474 |
 
 ## Last 20 closed trades
 
