@@ -1,0 +1,154 @@
+Period 2026-11-19 05:00:00 .. 2026-12-02 18:00:00  ·  14 symbols  ·  3108 H1 bars checked
+
+Any random bar: long wins 38.9%, short wins 39.1% (break-even 40%)
+
+BIG MOVES (>= 4 ATR within 24h, < 1 ATR against first): 134
+pair    start (UTC)       dir   size   v3 P    thr  v3 rank   v2 R  trend 24h brk  bot action
+EURJPY  2026-11-19 05:00  BUY    7.2  0.368  0.459     7.6%  -0.27  no    no       none
+EURUSD  2026-11-19 05:00  BUY    5.2  0.385  0.459    26.9%  -0.20  no    no       none
+GBPJPY  2026-11-19 05:00  BUY    5.8  0.363  0.459     5.2%  -0.30  no    no       none
+USDCAD  2026-11-19 05:00  SELL   5.2  0.394  0.459    48.0%  -0.17  no    no       none
+XAGUSD  2026-11-19 05:00  SELL   9.8  0.378  0.459    15.0%  -0.17  yes   no       none
+XAUUSD  2026-11-19 05:00  SELL  11.4  0.402  0.459    67.6%  -0.17  yes   no       none
+EURAUD  2026-11-19 06:00  BUY    4.4  0.407  0.459    79.0%  -0.14  yes   no       none
+EURGBP  2026-11-19 06:00  BUY   11.0  0.397  0.459    54.9%  -0.19  no    no       none
+AUDUSD  2026-11-19 07:00  SELL   4.6  0.388  0.459    31.2%  -0.21  yes   no       none
+AUDJPY  2026-11-19 09:00  SELL   6.5  0.395  0.459    48.8%  -0.14  yes   no       none
+USDJPY  2026-11-19 09:00  SELL   9.4  0.387  0.459    30.8%  -0.23  no    no       none
+EURJPY  2026-11-19 10:00  SELL  10.1  0.367  0.459     6.7%  -0.17  no    no       none
+EURUSD  2026-11-19 10:00  SELL   5.2  0.391  0.459    38.8%  -0.17  yes   no       none
+GBPJPY  2026-11-19 10:00  SELL  11.6  0.384  0.459    23.1%  -0.18  yes   no       none
+GBPUSD  2026-11-19 10:00  SELL   7.9  0.416  0.459    91.1%  -0.18  yes   no       none
+USDCAD  2026-11-19 12:00  BUY    5.6  0.406  0.459    78.6%  -0.18  yes   no       none
+USDCHF  2026-11-19 17:00  SELL   6.7  0.415  0.458    90.3%  -0.13  no    no       none
+GBPAUD  2026-11-19 23:00  BUY    4.1  0.393  0.458    44.0%  -0.13  yes   no       none
+AUDUSD  2026-11-20 06:00  SELL   5.6  0.385  0.458    26.2%  -0.19  yes   no       none
+EURUSD  2026-11-20 10:00  BUY    4.5  0.394  0.456    46.8%  -0.14  no    no       none
+USDCAD  2026-11-20 12:00  BUY    5.7  0.392  0.456    42.1%  -0.17  yes   no       none
+EURUSD  2026-11-20 13:00  SELL   9.0  0.393  0.456    43.1%  -0.14  yes   no       none
+GBPUSD  2026-11-20 13:00  SELL   8.0  0.410  0.456    84.0%  -0.17  yes   no       none
+XAGUSD  2026-11-20 17:00  BUY    5.1  0.377  0.456    14.6%  -0.03  no    no       none
+EURJPY  2026-11-20 19:00  BUY    4.2  0.388  0.456    31.2%  -0.10  no    no       none
+GBPJPY  2026-11-20 19:00  BUY    4.9  0.403  0.456    71.8%  -0.12  no    no       none
+GBPUSD  2026-11-20 19:00  BUY    4.0  0.402  0.456    69.3%  -0.14  no    no       none
+USDJPY  2026-11-20 19:00  BUY    4.2  0.383  0.456    22.0%  -0.11  no    no       none
+XAUUSD  2026-11-20 19:00  BUY    6.2  0.383  0.456    22.0%  -0.01  no    no       none
+EURAUD  2026-11-20 19:00  SELL   4.5  0.443  0.456    99.0%  -0.08  no    no       none
+AUDJPY  2026-11-20 20:00  BUY    4.2    nan    nan     nan%   +nan  no    no       
+GBPAUD  2026-11-20 20:00  SELL   4.3    nan    nan     nan%   +nan  no    no       
+USDCAD  2026-11-23 05:00  BUY    5.1  0.385  0.459    26.2%  -0.16  yes   no       none
+EURJPY  2026-11-23 06:00  SELL   7.0  0.409  0.459    82.5%  -0.15  yes   no       none
+EURUSD  2026-11-23 06:00  SELL  11.1  0.391  0.459    38.4%  -0.18  yes   no       none
+USDCHF  2026-11-23 07:00  BUY    4.9  0.403  0.459    71.0%  -0.09  yes   no       none
+EURGBP  2026-11-23 07:00  SELL   5.3  0.373  0.459    10.4%  -0.23  no    no       none
+AUDUSD  2026-11-23 08:00  SELL   4.3  0.382  0.459    21.1%  -0.20  yes   no       none
+GBPJPY  2026-11-23 08:00  SELL   6.3  0.404  0.459    73.9%  -0.14  yes   no       none
+GBPUSD  2026-11-23 08:00  SELL  10.0  0.406  0.459    78.1%  -0.17  yes   no       none
+XAGUSD  2026-11-23 12:00  BUY    4.1  0.391  0.459    40.2%  -0.09  no    no       none
+EURAUD  2026-11-23 12:00  SELL   4.4  0.410  0.459    84.9%  -0.18  no    no       none
+GBPAUD  2026-11-23 12:00  SELL   4.4  0.427  0.459    96.6%  -0.14  no    no       none
+XAGUSD  2026-11-23 14:00  SELL   5.1  0.394  0.459    46.5%  -0.16  yes   no       none
+XAUUSD  2026-11-23 14:00  SELL   4.3  0.406  0.459    77.2%  -0.19  yes   no       none
+EURUSD  2026-11-23 15:00  BUY    4.9  0.403  0.459    72.3%  -0.07  no    no       none
+GBPUSD  2026-11-23 15:00  BUY    5.1  0.410  0.459    84.5%  -0.12  no    no       none
+USDCHF  2026-11-23 15:00  SELL   6.0  0.395  0.459    50.3%  -0.14  no    no       none
+USDJPY  2026-11-23 15:00  SELL   4.6  0.420  0.459    93.7%  -0.16  no    no       none
+EURJPY  2026-11-23 16:00  BUY    4.2  0.405  0.459    76.3%  +0.03  no    no       none
+GBPJPY  2026-11-23 17:00  BUY    4.2  0.408  0.459    82.2%  -0.11  no    no       none
+USDCAD  2026-11-23 17:00  SELL   7.9  0.443  0.459    99.0%  -0.09  no    no       none
+USDJPY  2026-11-24 01:00  BUY    4.1  0.407  0.459    80.5%  -0.11  no    no       none
+GBPAUD  2026-11-24 03:00  BUY    4.1  0.385  0.459    26.2%  -0.17  yes   no       none
+EURAUD  2026-11-24 06:00  BUY    7.9  0.402  0.459    68.0%  -0.22  yes   no       none
+AUDJPY  2026-11-24 06:00  SELL   4.3  0.408  0.459    82.1%  -0.16  yes   no       none
+AUDUSD  2026-11-24 12:00  SELL   7.8  0.404  0.459    73.0%  -0.18  yes   no       none
+GBPUSD  2026-11-24 14:00  SELL   4.8  0.398  0.459    57.2%  -0.17  yes   no       none
+EURGBP  2026-11-24 16:00  BUY    5.3  0.372  0.459     9.7%  -0.20  yes   no       none
+GBPJPY  2026-11-24 21:00  SELL   4.1  0.418  0.459    92.4%  -0.22  yes   no       none
+USDJPY  2026-11-25 04:00  SELL   5.0  0.392  0.459    41.7%  -0.22  no    no       none
+EURUSD  2026-11-25 06:00  BUY    7.8  0.405  0.459    76.6%  -0.22  no    no       none
+AUDJPY  2026-11-25 07:00  BUY    4.9  0.399  0.459    60.2%  -0.17  no    no       none
+AUDUSD  2026-11-25 07:00  BUY    6.1  0.402  0.459    68.3%  -0.03  no    no       none
+EURJPY  2026-11-25 07:00  BUY    4.6  0.390  0.459    38.0%  -0.22  no    no       none
+GBPJPY  2026-11-25 07:00  BUY    4.6  0.366  0.459     6.7%  -0.26  no    no       none
+EURAUD  2026-11-25 07:00  SELL   5.3  0.396  0.459    52.1%  -0.18  no    no       none
+GBPAUD  2026-11-25 07:00  SELL   5.3  0.400  0.459    65.0%  -0.12  no    no       none
+GBPUSD  2026-11-25 14:00  BUY    4.6  0.383  0.459    22.3%  -0.17  no    no       none
+XAGUSD  2026-11-25 15:00  BUY    6.0  0.417  0.459    91.7%  +0.03  no    no       none
+XAUUSD  2026-11-25 15:00  BUY    5.8  0.415  0.459    89.6%  +0.03  no    no       none
+USDCAD  2026-11-26 06:00  BUY    4.5  0.386  0.453    28.2%  -0.28  no    no       none
+USDCHF  2026-11-26 06:00  BUY    4.6  0.360  0.453     4.4%  -0.32  no    no       none
+AUDJPY  2026-11-26 07:00  BUY    4.5  0.372  0.453    10.0%  -0.26  no    no       none
+AUDUSD  2026-11-26 07:00  BUY    4.7  0.397  0.453    54.9%  -0.22  no    no       none
+XAUUSD  2026-11-26 07:00  BUY    4.2  0.392  0.453    40.8%  -0.13  no    no       none
+GBPJPY  2026-11-26 08:00  BUY    4.0  0.384  0.453    24.4%  -0.29  no    no       none
+EURAUD  2026-11-26 09:00  SELL   5.4  0.395  0.453    51.1%  -0.22  no    no       none
+GBPAUD  2026-11-26 09:00  SELL   4.7  0.409  0.453    83.4%  -0.21  no    no       none
+EURGBP  2026-11-26 11:00  SELL   6.2  0.377  0.453    13.9%  -0.20  no    no       none
+EURUSD  2026-11-26 13:00  SELL   4.7  0.396  0.453    53.6%  -0.18  yes   no       none
+USDJPY  2026-11-26 19:00  BUY    4.0  0.331  0.452     0.4%  -0.33  yes   no       none
+GBPUSD  2026-11-27 00:00  BUY    4.2  0.397  0.452    56.3%  -0.17  no    no       none
+USDCHF  2026-11-27 02:00  BUY    6.9  0.397  0.452    54.3%  -0.26  no    no       none
+GBPUSD  2026-11-27 02:00  SELL   5.1  0.390  0.452    36.8%  -0.21  yes   no       none
+EURJPY  2026-11-27 05:00  SELL  11.9  0.385  0.452    25.2%  -0.20  no    no       none
+USDCAD  2026-11-27 07:00  BUY    4.1  0.382  0.452    20.7%  -0.19  no    no       none
+EURAUD  2026-11-27 08:00  BUY    4.1  0.410  0.452    84.9%  -0.18  no    no       none
+GBPAUD  2026-11-27 08:00  BUY    6.2  0.406  0.452    78.2%  -0.13  no    no       none
+AUDJPY  2026-11-27 08:00  SELL   6.5  0.403  0.452    71.8%  -0.14  no    no       none
+AUDUSD  2026-11-27 08:00  SELL   7.5  0.420  0.452    93.7%  -0.13  no    no       none
+GBPJPY  2026-11-27 09:00  SELL   6.3  0.412  0.452    87.6%  -0.16  no    no       none
+USDCHF  2026-11-30 00:00  BUY    5.1  0.408  0.449    80.8%  -0.11  no    no       none
+AUDJPY  2026-11-30 00:00  SELL   4.9  0.389  0.449    34.0%  -0.23  yes   no       none
+AUDUSD  2026-11-30 00:00  SELL   5.3  0.380  0.449    18.1%  -0.26  yes   no       OPEN BUY
+EURJPY  2026-11-30 00:00  SELL   5.0  0.397  0.449    55.2%  -0.19  yes   yes      none
+EURUSD  2026-11-30 00:00  SELL   6.2  0.381  0.449    19.0%  -0.20  yes   yes      none
+GBPJPY  2026-11-30 00:00  SELL   5.3  0.390  0.449    37.4%  -0.22  yes   no       none
+GBPUSD  2026-11-30 00:00  SELL   6.1  0.390  0.449    37.7%  -0.19  yes   yes      none
+XAGUSD  2026-11-30 00:00  SELL   4.2  0.410  0.449    85.1%  -0.06  no    no       none
+XAUUSD  2026-11-30 00:00  SELL   5.3  0.406  0.449    77.4%  -0.05  no    no       none
+EURAUD  2026-11-30 02:00  BUY    4.6  0.450  0.452    99.4%  -0.04  no    no       none
+USDJPY  2026-11-30 05:00  BUY    4.1  0.408  0.455    81.3%  -0.17  yes   no       none
+EURGBP  2026-11-30 09:00  BUY    4.1  0.418  0.457    92.1%  -0.12  no    no       none
+GBPAUD  2026-11-30 09:00  SELL   5.3  0.399  0.457    61.2%  -0.18  no    no       none
+EURAUD  2026-11-30 11:00  SELL   5.3  0.399  0.461    59.9%  -0.18  no    no       none
+AUDJPY  2026-11-30 13:00  BUY    5.8  0.423  0.464    95.3%  -0.11  no    no       none
+GBPJPY  2026-11-30 14:00  BUY    5.3  0.398  0.466    58.9%  -0.17  no    no       none
+GBPUSD  2026-11-30 14:00  BUY    5.4  0.403  0.466    71.3%  -0.15  no    no       none
+AUDUSD  2026-11-30 16:00  BUY    5.1  0.468  0.469    99.7%  +0.10  no    no       none
+EURJPY  2026-11-30 16:00  BUY    4.4  0.393  0.469    45.6%  -0.12  no    no       none
+EURUSD  2026-11-30 16:00  BUY    4.6  0.409  0.469    83.3%  -0.04  no    no       none
+USDJPY  2026-11-30 19:00  BUY   10.3  0.367  0.469     7.0%  -0.23  yes   no       none
+XAGUSD  2026-12-01 01:00  BUY    4.8  0.415  0.472    89.9%  -0.14  no    no       none
+XAUUSD  2026-12-01 01:00  BUY    4.4  0.400  0.472    63.8%  -0.09  no    no       none
+USDCHF  2026-12-01 05:00  SELL   4.0  0.406  0.472    77.6%  -0.23  no    no       none
+AUDUSD  2026-12-01 08:00  SELL   5.7  0.388  0.472    31.4%  -0.15  yes   no       none
+EURJPY  2026-12-01 09:00  SELL   5.7  0.388  0.472    31.9%  -0.20  yes   no       none
+EURUSD  2026-12-01 09:00  SELL   9.2  0.417  0.472    91.1%  -0.20  yes   no       none
+GBPJPY  2026-12-01 09:00  SELL   4.7  0.400  0.472    62.5%  -0.19  no    no       none
+GBPUSD  2026-12-01 10:00  SELL   7.1  0.406  0.472    77.4%  -0.19  yes   no       none
+XAGUSD  2026-12-01 10:00  SELL   4.5  0.385  0.472    26.7%  -0.18  no    no       none
+XAUUSD  2026-12-01 11:00  SELL   4.7  0.385  0.472    25.8%  -0.14  yes   no       none
+EURGBP  2026-12-01 13:00  SELL   4.4  0.390  0.472    37.7%  -0.16  yes   no       none
+XAGUSD  2026-12-01 17:00  BUY    4.5  0.397  0.472    54.3%  -0.18  no    no       none
+XAUUSD  2026-12-01 17:00  BUY    4.2  0.383  0.472    22.3%  -0.18  no    no       none
+USDCAD  2026-12-01 17:00  SELL   4.2  0.405  0.472    76.6%  -0.10  no    no       none
+EURAUD  2026-12-02 00:00  SELL   4.3  0.401  0.472    65.2%  -0.17  yes   no       none
+USDCHF  2026-12-02 07:00  BUY    5.9  0.381  0.472    19.4%  -0.24  yes   no       none
+EURGBP  2026-12-02 07:00  SELL   5.7  0.401  0.472    66.3%  -0.19  yes   no       none
+EURJPY  2026-12-02 11:00  SELL   5.9  0.411  0.472    86.1%  -0.10  no    no       none
+EURUSD  2026-12-02 11:00  SELL   4.3  0.386  0.472    27.3%  -0.23  yes   no       none
+GBPJPY  2026-12-02 11:00  SELL   5.2  0.407  0.472    80.1%  -0.15  no    no       none
+USDJPY  2026-12-02 11:00  SELL   4.1  0.381  0.472    18.5%  -0.16  no    no       none
+
+v3 P above its threshold at the start: 0/134 · v2 above +0.10R: 1/134 · EMA trend agreed: 51/134 · 24h breakout: 3/134
+
+If we had traded EVERY bar where a rule fired in this period (SL 1 ATR, TP 1.5 ATR; win = TP first):
+  v3 top 0.5% probability                      signals    28   win  28.6%   avg R -0.286
+  v3 top 2.0% probability                      signals   110   win  38.2%   avg R -0.045
+  v3 top 5.0% probability                      signals   283   win  36.7%   avg R -0.081
+  v3 top 10.0% probability                     signals   546   win  39.2%   avg R -0.020
+  v2 predicted R > +0.10                       signals    16   win  37.5%   avg R -0.062
+  EMA 50/200 trend (trade with trend, every bar) signals  2430   win  36.7%   avg R -0.081
+  24h breakout (new 24h high/low close)        signals   281   win  36.7%   avg R -0.084
+  24h breakout + EMA trend                     signals   160   win  40.6%   avg R +0.016
+  RSI < 30 buy / > 70 sell (reversal)          signals   835   win  46.1%   avg R +0.153
+  Random (every bar, both sides)               signals  5496   win  40.1%   avg R +0.003
