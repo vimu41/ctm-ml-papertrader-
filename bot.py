@@ -20,6 +20,7 @@ DATA = os.path.join(ROOT, os.environ.get('CTM_DATA', 'data'))
 SUMMARY_DIR = os.path.dirname(DATA) if os.environ.get('CTM_DATA') else ROOT
 # v3-50 Meta variant (CTM_META=1): a second model (model_v3_meta.json) scores each v3-50 signal and the bot skips the
 # weaker half. Walk-forward 2022-2026: 91 trades, win 57.1%, +0.37R/trade (plain v3-50 on the same years: +0.18R).
+COOLDOWN_BARS = 48   # fixed 2 Dec 2026: the live bot re-entered a pair right after a stop (AUDUSD x6 on 30 Nov); the backtest never did
 META = None
 if os.environ.get('CTM_META') == '1':
     META = json.load(open(os.path.join(ROOT, 'model_v3_meta.json')))
@@ -174,6 +175,8 @@ def run(feed, now):
                 if rollover: action = 'skip_rollover'
                 elif MIN_PIPS and RR * F['atr'] / PIP(sym) < MIN_PIPS: action = 'skip_small_target'
                 elif sym in state['open']: action = 'skip_has_pos'
+                # same as the backtest: after an entry the pair is blocked for 48 bars, even if the trade closed early
+                elif F['t'] <= state.setdefault('last_signal', {}).get(sym, 0) + COOLDOWN_BARS * 3600: action = 'skip_cooldown'
                 elif wc.get(bw, 0) >= MAX_PER_WEEK: action = 'skip_week_cap'
                 elif len(state['open']) >= MAX_OPEN: action = 'skip_max_open'
                 elif META and prob(META['M'], xv + [best]) < META['threshold']: action = f"skip_meta_weak {prob(META['M'], xv + [best]):.3f}"
@@ -184,7 +187,7 @@ def run(feed, now):
                     sl, tp = round(sl, 6), round(tp, 6)
                     state['open'][sym] = {'side': side, 'signal_t': F['t'], 'entry_t': nxt[0]['t'], 'entry': e, 'sl': sl, 'tp': tp,
                                           'atr': a, 'pred': round(best, 3), 'risk_usd': round(state['balance'] * RISK_PCT / 100, 2)}
-                    action = 'OPEN ' + side; wc[bw] = wc.get(bw, 0) + 1
+                    action = 'OPEN ' + side; wc[bw] = wc.get(bw, 0) + 1; state.setdefault('last_signal', {})[sym] = F['t']
                     print(f'OPEN {sym} {side} @ {e} SL {sl} TP {tp} P {best:.3f} thr {thr:.3f}')
             append_csv('signals.csv', ['run_utc', 'symbol', 'bar_utc', 'pred_long', 'pred_short', 'thr', 'action'],
                        {'run_utc': utc(now), 'symbol': sym, 'bar_utc': utc(F['t']), 'pred_long': round(pl, 4),
