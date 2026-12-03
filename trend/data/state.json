@@ -1,17 +1,17 @@
 {
- "balance": 9958.45,
+ "balance": 9943.28,
  "w": {
-  "BTCUSD": -0.32,
-  "ETHUSD": -0.2346,
-  "XAUUSD": -0.416,
-  "XAGUSD": -0.2243
+  "BTCUSD": -0.3201,
+  "ETHUSD": -0.2351,
+  "XAUUSD": -0.4147,
+  "XAGUSD": -0.2233
  },
  "last_day": {
-  "BTCUSD": 1796083200,
-  "ETHUSD": 1796083200,
-  "XAUUSD": 1796083200,
-  "XAGUSD": 1796083200
+  "BTCUSD": 1796169600,
+  "ETHUSD": 1796169600,
+  "XAUUSD": 1796169600,
+  "XAGUSD": 1796169600
  },
  "started": "2026-11-29",
- "last_run": "2026-12-02 23:09"
+ "last_run": "2026-12-03 00:09"
 }
