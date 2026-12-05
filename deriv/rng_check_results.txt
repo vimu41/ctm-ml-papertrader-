@@ -1,0 +1,17 @@
+  index  bars  up_pct  max_abs_autocorr  random_band  lags_outside_band  runs_z  max_hour_z
+1HZ100V  8783    50.6            0.0289       0.0213                  3   -0.97        1.73
+ 1HZ10V  8783    49.9            0.0253       0.0213                  2    0.13        1.68
+ 1HZ15V  8783    50.7            0.0220       0.0213                  1   -0.91        2.00
+ 1HZ25V  8783    50.7            0.0184       0.0213                  0    1.43        1.44
+ 1HZ30V  8783    49.8            0.0273       0.0213                  2   -0.69        1.84
+ 1HZ50V  8783    50.2            0.0236       0.0213                  2    1.99        2.64
+ 1HZ75V  8783    49.6            0.0258       0.0213                  1   -0.10        1.46
+ 1HZ90V  8784    50.3            0.0246       0.0213                  1   -0.59        1.75
+  R_100  8783    49.4            0.0202       0.0213                  0    1.45        3.03
+   R_10  8783    49.6            0.0236       0.0213                  1    0.13        2.70
+   R_25  8783    50.1            0.0314       0.0213                  2    0.68        2.70
+   R_50  8783    49.9            0.0212       0.0213                  0    1.53        2.24
+   R_75  8783    49.6            0.0187       0.0213                  0    0.22        2.22
+
+With pure randomness we expect: ~1 of 24 lags outside the band by chance, |runs z| < 2, max hour |z| around 2-3 (24 hours tested).
+Total lags outside band: 15 of 312 (expected about 16 by chance)

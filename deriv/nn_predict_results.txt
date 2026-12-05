@@ -1,0 +1,3 @@
+next 1 hour: train 79,313 bars, test 34,191 bars  ->  accuracy 50.2% | most confident 5%: 51.1% (1710 bars) | most confident 1%: 51.2% (342 bars)
+next 4 hours: train 79,313 bars, test 34,191 bars  ->  accuracy 50.1% | most confident 5%: 51.2% (1710 bars) | most confident 1%: 48.2% (342 bars)
+Coin toss = 50%. A trackable pattern would show clearly above 50%, especially in the most confident predictions.
