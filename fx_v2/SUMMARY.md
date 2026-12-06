@@ -1,6 +1,6 @@
 # CTM ML paper trading - live forward test
 
-Started 2026-11-10 04:10 UTC · last run 2026-12-04 23:21 UTC
+Started 2026-11-10 04:10 UTC · last run 2026-12-06 00:07 UTC
 
 | Metric | Value |
 |---|---|
