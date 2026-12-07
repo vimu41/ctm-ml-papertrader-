@@ -1,6 +1,6 @@
 # Deriv CV 01 — ICT OTE paper bot (volatility indices, risk 1 ATR : target 1.5 ATR)
 
-Started 2026-11-28 08:20 UTC · last run 2026-12-07 20:09 UTC
+Started 2026-11-28 08:20 UTC · last run 2026-12-07 21:09 UTC
 
 | Metric | Value |
 |---|---|
@@ -9,7 +9,7 @@ Started 2026-11-28 08:20 UTC · last run 2026-12-07 20:09 UTC
 | Win rate | 25% (backtest 46.7%, break-even ~41%) |
 | Average R | -0.408 (backtest +0.137, out-of-sample -0.06) |
 | t-stat | -1.51 (2.0 needed; ~330 trades for a fair verdict) |
-| Open trades | 0 |
+| Open trades | 1 |
 
 **Forward-test status:** collecting data: 16/150 trades to the first checkpoint
 
