@@ -20,7 +20,12 @@ def load(s):
     f = f'{D}/{s}_D1.csv.gz'
     if not os.path.exists(f): return None
     d = pd.read_csv(f); d['date'] = pd.to_datetime(d.time, unit='s').dt.normalize()
-    return d.groupby('date').last()[['open', 'close']]
+    d = d.groupby('date').last()[['open', 'close']]
+    c = d.close.copy()                                   # Yahoo FX has bad prints: one-day spikes that fully revert
+    for _ in range(3):
+        r = np.log(c).diff(); bad = (r.abs() > 0.03) & ((r + r.shift(-1)).abs() < 0.5 * r.abs())
+        c[bad] = np.nan; c = c.ffill()
+    d['close'] = c; return d
 
 R = pd.read_csv(f'{D}/bis_policy_rates.csv.gz'); R['date'] = pd.to_datetime(R.date, errors='coerce')
 RATES = R.dropna().pivot_table(index='date', columns='area', values='rate').sort_index().ffill() / 100
@@ -68,6 +73,9 @@ def vol_scale(C, raw, target, gross_cap=1.0, pair_cap=0.25):
         W.loc[t] = w
     return W
 
+def expand(Wd, idx):
+    W = Wd.reindex(idx); W.loc[~idx.isin(Wd.index)] = np.nan; return W.ffill().fillna(0)
+
 def weekly_dates(C):
     return C.index[(C.index.dayofweek == 4)]
 
@@ -86,8 +94,9 @@ for t in weekly_dates(C):
     for s in pickB: rawB.loc[t, s] = np.sign(m[s]) / v[s]
 def hold_weekly(raw):     # keep weekly targets until the next Friday
     W = raw.copy(); W[(raw.abs().sum(1) == 0) & ~raw.index.isin(weekly_dates(C))] = np.nan; return W.ffill().fillna(0)
-WA = vol_scale(C, rawA.loc[rawA.index.isin(weekly_dates(C))], 0.08).reindex(C.index).where(lambda x: x.index.isin(weekly_dates(C))).ffill().fillna(0)
-WB = vol_scale(C, rawB.loc[rawB.index.isin(weekly_dates(C))], 0.08).reindex(C.index).where(lambda x: x.index.isin(weekly_dates(C))).ffill().fillna(0)
+wdA = weekly_dates(C)[weekly_dates(C) >= C.index[260]]
+WA = expand(vol_scale(C, rawA.loc[wdA], 0.08), C.index)
+WB = expand(vol_scale(C, rawB.loc[wdA], 0.08), C.index)
 out = []
 for mk in (0.0, 0.02, 0.04):
     out.append(stats(simulate(C, WA, mk), f'A carry+trend, markup {mk:.0%}'))
@@ -109,7 +118,8 @@ for t in wd:
     srt = m.sort_values(); 
     for s in srt.index[-2:]: rawC.loc[t, s] = sign[s] / vC.loc[t, s]
     for s in srt.index[:2]: rawC.loc[t, s] = -sign[s] / vC.loc[t, s]
-WC = vol_scale(CC, rawC.loc[wd], 0.10, gross_cap=2.0, pair_cap=0.5).reindex(CC.index).where(lambda x: x.index.isin(wd)).ffill().fillna(0)
+wd = wd[wd >= CC.index[100]]
+WC = expand(vol_scale(CC, rawC.loc[wd], 0.10, gross_cap=2.0, pair_cap=0.5), CC.index)
 out.append(stats(simulate(CC, WC, 0.02), 'C XS FX momentum 63d weekly, markup 2%'))
 # ---------------- D value + momentum monthly
 me = CC.groupby(CC.index.to_period('M')).apply(lambda x: x.index[-1]).values
@@ -121,7 +131,8 @@ for t in me:
     z = lambda x: (x - x.mean()) / x.std()
     S = 0.5 * z(a[k]) + 0.5 * z(b[k])
     for s in k: rawD.loc[t, s] = S[s] * sign[s] / vC.loc[t, s]
-WD = vol_scale(CC, rawD.loc[me], 0.10, gross_cap=2.0, pair_cap=0.5).reindex(CC.index).where(lambda x: x.index.isin(me)).ffill().fillna(0)
+me = pd.DatetimeIndex(me); me = me[me >= CC.index[1300]]
+WD = expand(vol_scale(CC, rawD.loc[me], 0.10, gross_cap=2.0, pair_cap=0.5), CC.index)
 out.append(stats(simulate(CC, WD, 0.02), 'D value+momentum 50/50 monthly, markup 2%'))
 T = pd.DataFrame(out); print(T.to_string(index=False))
 print(f'\nData: {", ".join(f"{s} from {C[s].first_valid_index().date()}" for s in C.columns)}')

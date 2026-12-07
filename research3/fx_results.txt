@@ -1,0 +1,12 @@
+                                 strategy      start  years  CAGR_pct  Sharpe  maxDD_pct  Sharpe_1st_half  Sharpe_2nd_half
+                 A carry+trend, markup 0% 2004-01-05   23.0      0.28    0.08      -26.4             0.18            -0.05
+                 A carry+trend, markup 2% 2004-01-05   23.0     -0.63   -0.10      -34.9             0.01            -0.25
+                 A carry+trend, markup 4% 2004-01-05   23.0     -1.53   -0.28      -43.5            -0.16            -0.46
+     A carry+trend, markup 2%, costs x1.5 2004-01-05   23.0     -0.73   -0.12      -35.9            -0.01            -0.28
+          B momentum-only twin, markup 2% 2004-01-05   23.0     -1.67   -0.25      -39.7            -0.04            -0.48
+   C XS FX momentum 63d weekly, markup 2% 2004-03-01   22.8     -6.52   -0.80      -80.0            -0.54            -1.11
+D value+momentum 50/50 monthly, markup 2% 2008-12-01   18.0     -4.43   -0.68      -57.2            -0.45            -1.04
+
+Data: AUDJPY from 2003-12-01, NZDJPY from 2003-12-01, CADJPY from 2004-08-20, GBPJPY from 2003-12-01, AUDCHF from 2003-12-01, NZDCHF from 2003-12-01, EURCHF from 2003-01-23, EURUSD from 2003-12-01, GBPUSD from 2003-12-01, USDJPY from 2003-01-01
+Average carry earned by strategy A while invested (before markup): 2.13% per year of position
+Pass bar (ChatGPT, pre-registered): net Sharpe >= 0.30 at realistic swap, still positive at costs x1.5, beats momentum-only twin, maxDD < 20%.
