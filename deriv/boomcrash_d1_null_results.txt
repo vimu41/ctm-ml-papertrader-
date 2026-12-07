@@ -1,0 +1,3 @@
+Real drift portfolio, 1 year: +43.9%
+Zero-EV null (5,000 simulated years): median -7.8%, 5%-95% range -37.6% .. +35.5%
+Share of zero-EV years that did as well as the real year: 3.1%  (below 5% would hint at a real drift edge)
