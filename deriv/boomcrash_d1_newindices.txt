@@ -1,0 +1,12 @@
+Out-of-sample check of "trade with the drift every day" on indices NOT used before (Boom/Crash 600 and 900), 1 year D1, swap 7.5%/yr:
+  BOOM600    price     6516.7 ->     5551.9   drift-trade log return    +8.5%   t +0.32   (new)
+  CRASH600   price    20349.4 ->    21996.2   drift-trade log return    +0.3%   t +0.01   (new)
+  BOOM900    price     9827.1 ->     9607.0   drift-trade log return    -5.3%   t -0.22   (new)
+  CRASH900   price    18571.8 ->    16456.5   drift-trade log return   -19.6%   t -0.85   (new)
+  BOOM300N   price     2939.9 ->      482.7   drift-trade log return  +173.1%   t +1.69
+  CRASH300N  price     1296.6 ->     2195.1   drift-trade log return   +45.1%   t +0.46
+  BOOM500    price     6068.8 ->     6072.9   drift-trade log return    -7.6%   t -0.26
+  CRASH500   price     3174.1 ->     2710.2   drift-trade log return   -23.3%   t -0.76
+  BOOM1000   price    16061.9 ->    16434.6   drift-trade log return    -9.8%   t -0.47
+  CRASH1000  price     4624.6 ->     5536.0   drift-trade log return   +10.5%   t +0.50
+Combined t for the 4 new indices: -0.37  (needs > +2 to support a drift edge)
