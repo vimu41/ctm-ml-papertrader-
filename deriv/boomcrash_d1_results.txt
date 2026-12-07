@@ -1,0 +1,60 @@
+rule                               index      days in net % (1y)  p luck
+R1 drift every day                 BOOM1000       345       -0.4    0.37
+R1 drift every day                 BOOM500        345       -5.0    0.45
+R1 drift every day                 BOOM300N       345     +119.5    0.11
+R1 drift every day                 CRASH1000      345      +12.8    0.17
+R1 drift every day                 CRASH500       345      -26.2    0.74
+R1 drift every day                 CRASH300N      345      +79.8    0.19
+
+R2 drift + D1 trend                BOOM1000       196       -1.5    0.42
+R2 drift + D1 trend                BOOM500        185      -21.5    0.78
+R2 drift + D1 trend                BOOM300N       230     +144.6    0.03
+R2 drift + D1 trend                CRASH1000      172       +5.8    0.27
+R2 drift + D1 trend                CRASH500       146      -12.5    0.67
+R2 drift + D1 trend                CRASH300N      182      +66.7    0.14
+
+R3 SMA20 trend follow              BOOM1000       345       -8.7    0.51
+R3 SMA20 trend follow              BOOM500        345      -44.7    0.90
+R3 SMA20 trend follow              BOOM300N       345     +165.1    0.05
+R3 SMA20 trend follow              CRASH1000      345       -8.3    0.50
+R3 SMA20 trend follow              CRASH500       345       -6.9    0.47
+R3 SMA20 trend follow              CRASH300N      345      +46.9    0.28
+
+R4 Donchian 20/10                  BOOM1000       238      -13.6    0.67
+R4 Donchian 20/10                  BOOM500        239      -27.6    0.82
+R4 Donchian 20/10                  BOOM300N       259      +27.1    0.36
+R4 Donchian 20/10                  CRASH1000      221      -12.9    0.67
+R4 Donchian 20/10                  CRASH500       260      -19.2    0.69
+R4 Donchian 20/10                  CRASH300N      248      -49.1    0.71
+
+R5 fade the spike day              BOOM1000         9       -8.0    0.98
+R5 fade the spike day              BOOM500          7       +3.7    0.21
+R5 fade the spike day              BOOM300N         8       +0.2    0.50
+R5 fade the spike day              CRASH1000       11       +1.2    0.35
+R5 fade the spike day              CRASH500        12      -13.0    0.99
+R5 fade the spike day              CRASH300N        7       +1.4    0.47
+
+R6 yesterday continuation          BOOM1000       363      +18.8    0.08
+R6 yesterday continuation          BOOM500        363      -23.6    0.65
+R6 yesterday continuation          BOOM300N       363      -44.0    0.63
+R6 yesterday continuation          CRASH1000      363       -3.1    0.35
+R6 yesterday continuation          CRASH500       363      -32.5    0.74
+R6 yesterday continuation          CRASH300N      363      -32.2    0.59
+
+R7 best weekday (test part only)   BOOM1000        15       -2.9    0.73
+R7 best weekday (test part only)   BOOM500         16       -0.3    0.47
+R7 best weekday (test part only)   BOOM300N        15       -8.8    0.59
+R7 best weekday (test part only)   CRASH1000       16       +3.3    0.18
+R7 best weekday (test part only)   CRASH500        16       +0.2    0.48
+R7 best weekday (test part only)   CRASH300N       16      -47.2    0.99
+
+SUMMARY (6 indices, 1 year, equal size per index)
+  R1 drift every day                 total net  +180.5%   avg p 0.34   indices with p<0.05: 0/6
+  R2 drift + D1 trend                total net  +181.7%   avg p 0.38   indices with p<0.05: 1/6
+  R3 SMA20 trend follow              total net  +143.4%   avg p 0.45   indices with p<0.05: 1/6
+  R4 Donchian 20/10                  total net   -95.4%   avg p 0.66   indices with p<0.05: 0/6
+  R5 fade the spike day              total net   -14.6%   avg p 0.58   indices with p<0.05: 0/6
+  R6 yesterday continuation          total net  -116.6%   avg p 0.51   indices with p<0.05: 0/6
+  R7 best weekday (test part only)   total net   -55.8%   avg p 0.57   indices with p<0.05: 0/6
+
+Read: p < 0.05 on most indices = possible edge. p around 0.5 = same as tossing a coin. With 7 rules x 6 indices = 42 tests, about 2 will show p < 0.05 by pure luck.
