@@ -1,0 +1,21 @@
+name: Research data 2 (long FX daily + BIS rates)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install yfinance
+      - run: python research3/fetch_fx_long.py
+      - run: |
+          cd research3/data && for f in *.csv; do gzip -f "$f"; done && cd ../..
+          git config user.name "ctm-bot"; git config user.email "ctm-bot@users.noreply.github.com"
+          git add research3; git diff --cached --quiet || git commit -m "research3 long FX + BIS"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done

@@ -1,0 +1,11 @@
+BTCUSDT: 20 cycles, avg net per cycle +1.94% of notional, wins 90%, days invested 23%
+ETHUSDT: 23 cycles, avg net per cycle +2.69% of notional, wins 96%, days invested 27%
+/home/claude/ctm-ml-papertrader-/research3/funding_capture.py:44: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = pd.concat(parts, axis=1).fillna(0).sum(1)
+Return by year % (account): {2020: 7.16, 2021: 16.67, 2022: 0.0, 2023: 0.47, 2024: 2.17, 2025: 0.0, 2026: 0.0}
+/home/claude/ctm-ml-papertrader-/research3/funding_capture.py:44: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = pd.concat(parts, axis=1).fillna(0).sum(1)
+costs      start  CAGR_pct_on_account  Sharpe  maxDD_pct  Sharpe_1st_half  Sharpe_2nd_half
+   x1 2020-01-01                 3.72    4.05      -0.54             5.47             1.95
+   x2 2020-01-01                 2.37    2.09      -1.42             3.20             0.15
+Pass bar (ChatGPT, pre-registered): >= 3%/yr on account, Sharpe >= 0.5, survives 2x costs, no liquidation (not modelled: 1x short is far from liquidation with 25% legs).
