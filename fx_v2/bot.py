@@ -139,8 +139,9 @@ def run(feed, now):
                 elif sym in state['open']: action = 'skip_has_pos'
                 elif len(state['open']) >= MAX_OPEN: action = 'skip_max_open'
                 elif not nxt: action = 'skip_no_next_bar'
+                elif now - (F['t'] + 3600) > 30 * 60: action = 'missed_late'   # Dec 7 fix: no back-fill
                 else:
-                    e = nxt[0]['o']; a = F['atr']
+                    e = nxt[0]['c']; a = F['atr']   # current price at decision time
                     sl, tp = (e - a, e + RR * a) if side == 'BUY' else (e + a, e - RR * a)
                     sl, tp = round(sl, 6), round(tp, 6)
                     state['open'][sym] = {'side': side, 'signal_t': F['t'], 'entry_t': nxt[0]['t'], 'entry': e, 'sl': sl, 'tp': tp,
