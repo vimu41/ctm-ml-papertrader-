@@ -46,7 +46,7 @@ def positions(g, boom):
     P['R7 best weekday (test part only)'] = pd.Series(np.where((wd == best) & (np.arange(n) >= cut), dirn, 0), index=c.index)
     return P, r
 
-rows = {}
+rows = {}; port = {}
 for s in SYMS:
     g = daily(s); P, r = positions(g, s.startswith('BOOM')); nxt = r.shift(-1).fillna(0)
     for k, p in P.items():
@@ -56,15 +56,17 @@ for s in SYMS:
         # luck test: same days in the market, random direction
         on = (p != 0).values; x = nxt.values[on]; obs = net.sum()
         rnd = np.array([(rng.choice([-1, 1], on.sum()) * x).sum() - (p != 0).sum() * SWAP - trades.sum() * SPREAD for _ in range(2000)])
-        rows.setdefault(k, []).append(dict(sym=s, days=int(on.sum()), net_pct=obs * 100, p=np.mean(rnd >= obs)))
+        rows.setdefault(k, []).append(dict(sym=s, days=int(on.sum()), net_pct=obs * 100, p=np.mean(rnd >= obs))); port.setdefault(k, []).append(net)
 print(f'{"rule":34s} {"index":10s} {"days in":>7s} {"net % (1y)":>10s} {"p luck":>7s}')
 summary = []
 for k, L in rows.items():
     for x in L: print(f'{k:34s} {x["sym"]:10s} {x["days"]:7d} {x["net_pct"]:+10.1f} {x["p"]:7.2f}')
-    tot = sum(x['net_pct'] for x in L); summary.append((k, tot, np.mean([x['p'] for x in L]), sum(x['p'] < 0.05 for x in L)))
+    pr = pd.concat(port[k], axis=1).fillna(0).mean(1)          # equal 1/6 of equity per index, unleveraged
+    eq = (1 + pr).cumprod(); tot = (eq.iloc[-1] - 1) * 100; dd = (eq / eq.cummax() - 1).min() * 100
+    summary.append((k, tot, dd, np.mean([x['p'] for x in L]), sum(x['p'] < 0.05 for x in L)))
     print()
-print('SUMMARY (6 indices, 1 year, equal size per index)')
-for k, tot, mp, nsig in summary:
-    print(f'  {k:34s} total net {tot:+7.1f}%   avg p {mp:.2f}   indices with p<0.05: {nsig}/6')
+print('SUMMARY: portfolio with 1/6 of equity in each index, unleveraged, compounded daily (Dec 7 fix: earlier version summed % across indices)')
+for k, tot, dd, mp, nsig in summary:
+    print(f'  {k:34s} portfolio net {tot:+7.1f}%  maxDD {dd:6.1f}%   avg p {mp:.2f}   indices with p<0.05: {nsig}/6')
 print('\nRead: p < 0.05 on most indices = possible edge. p around 0.5 = same as tossing a coin. With 7 rules x 6 indices = 42 tests,'
       ' about 2 will show p < 0.05 by pure luck.')

@@ -48,13 +48,13 @@ R7 best weekday (test part only)   CRASH1000       16       +3.3    0.18
 R7 best weekday (test part only)   CRASH500        16       +0.2    0.48
 R7 best weekday (test part only)   CRASH300N       16      -47.2    0.99
 
-SUMMARY (6 indices, 1 year, equal size per index)
-  R1 drift every day                 total net  +180.5%   avg p 0.34   indices with p<0.05: 0/6
-  R2 drift + D1 trend                total net  +181.7%   avg p 0.38   indices with p<0.05: 1/6
-  R3 SMA20 trend follow              total net  +143.4%   avg p 0.45   indices with p<0.05: 1/6
-  R4 Donchian 20/10                  total net   -95.4%   avg p 0.66   indices with p<0.05: 0/6
-  R5 fade the spike day              total net   -14.6%   avg p 0.58   indices with p<0.05: 0/6
-  R6 yesterday continuation          total net  -116.6%   avg p 0.51   indices with p<0.05: 0/6
-  R7 best weekday (test part only)   total net   -55.8%   avg p 0.57   indices with p<0.05: 0/6
+SUMMARY: portfolio with 1/6 of equity in each index, unleveraged, compounded daily (Dec 7 fix: earlier version summed % across indices)
+  R1 drift every day                 portfolio net   +31.3%  maxDD  -10.9%   avg p 0.34   indices with p<0.05: 0/6
+  R2 drift + D1 trend                portfolio net   +33.1%  maxDD   -8.9%   avg p 0.38   indices with p<0.05: 1/6
+  R3 SMA20 trend follow              portfolio net   +23.3%  maxDD  -20.8%   avg p 0.45   indices with p<0.05: 1/6
+  R4 Donchian 20/10                  portfolio net   -16.6%  maxDD  -28.9%   avg p 0.66   indices with p<0.05: 0/6
+  R5 fade the spike day              portfolio net    -2.5%  maxDD   -4.3%   avg p 0.58   indices with p<0.05: 0/6
+  R6 yesterday continuation          portfolio net   -20.2%  maxDD  -44.0%   avg p 0.51   indices with p<0.05: 0/6
+  R7 best weekday (test part only)   portfolio net    -9.0%  maxDD   -9.3%   avg p 0.57   indices with p<0.05: 0/6
 
 Read: p < 0.05 on most indices = possible edge. p around 0.5 = same as tossing a coin. With 7 rules x 6 indices = 42 tests, about 2 will show p < 0.05 by pure luck.
