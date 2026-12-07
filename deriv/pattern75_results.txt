@@ -1,0 +1,29 @@
+    index  bars  patterns_75pct_in_search  their_avg_hit_unseen  still_75pct_unseen  ml_accuracy_unseen  unseen_bars
+  1HZ100V  8780                         6                  57.3                   0                50.8         2627
+   1HZ10V  8780                        13                  52.5                   3                49.0         2627
+   1HZ15V  8780                        13                  58.5                   3                49.8         2627
+   1HZ25V  8780                        13                  44.4                   1                51.3         2627
+   1HZ30V  8780                         7                  49.2                   1                50.7         2627
+   1HZ50V  8780                        10                  49.4                   0                51.3         2627
+   1HZ75V  8780                        11                  47.3                   0                49.4         2627
+   1HZ90V  8781                        10                  57.0                   4                49.1         2627
+ BOOM1000  8780                        17                  47.7                   1                54.0         2627
+ BOOM300N  8780                         9                  60.3                   1                51.5         2627
+  BOOM500  8780                         8                  68.5                   3                51.3         2627
+CRASH1000  8780                        12                  59.2                   1                54.6         2627
+CRASH300N  8780                        10                  49.4                   1                52.3         2627
+ CRASH500  8780                        18                  55.0                   1                50.6         2627
+    JD100  8781                        12                  59.5                   2                49.3         2627
+     JD10  8781                        10                  38.8                   1                49.1         2627
+     JD25  8781                        12                  53.7                   2                49.9         2627
+     JD50  8781                         7                  39.8                   0                49.0         2627
+     JD75  8781                        10                  61.7                   2                49.8         2627
+    R_100  8780                        10                  46.0                   2                50.2         2627
+     R_10  8780                        11                  51.1                   1                49.8         2627
+     R_25  8780                         7                  62.2                   1                51.3         2627
+     R_50  8780                         7                  54.8                   0                47.8         2627
+     R_75  8780                        14                  50.8                   2                48.5         2627
+   stpRNG  8781                        10                  44.1                   0                50.0         2627
+
+Pure random walk (20 runs, same length): 9.7 "75% patterns" found on average in the search period.
+A real edge would show: many more 75% patterns than noise, and those patterns still near 75% on unseen data, ML accuracy well above 50%.

@@ -133,8 +133,9 @@ def run(feed, now):
                 nxt = [b for b in B if b['t'] == bar['t'] + 3600]
                 if sym in state['open']: action = 'skip_has_pos'
                 elif not nxt: action = 'skip_no_next_bar'
+                elif now - (bar['t'] + 3600) > 30 * 60: action = 'missed_late'   # Dec 7 fix: no back-fill
                 else:
-                    e = nxt[0]['o']; a = info['atr']
+                    e = nxt[0]['c']; a = info['atr']   # current price at decision time
                     sl, tp = (e - a, e + RR * a) if side == 'BUY' else (e + a, e - RR * a)
                     state['open'][sym] = {'side': side, 'signal_t': bar['t'], 'entry_t': nxt[0]['t'], 'entry': e,
                                           'sl': round(sl, 4), 'tp': round(tp, 4), 'atr': a, 'pred': round(info['retr'], 3),

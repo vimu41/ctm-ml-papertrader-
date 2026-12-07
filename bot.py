@@ -86,6 +86,9 @@ def append_csv(name, cols, row):
 
 
 # ---------------------------------------------------------------- trade management
+LATE_MAX = 30 * 60      # a signal older than 30 min after its bar closed is logged as missed, not traded
+
+
 def manage(sym, pos, H1, now, state):
     """now = only bars that have CLOSED before this time are used."""
     """walk closed bars from the entry bar; SL checked before TP (same as the backtest)."""
@@ -181,12 +184,14 @@ def run(feed, now):
                 elif len(state['open']) >= MAX_OPEN: action = 'skip_max_open'
                 elif META and prob(META['M'], xv + [best]) < META['threshold']: action = f"skip_meta_weak {prob(META['M'], xv + [best]):.3f}"
                 elif not nxt: action = 'skip_no_next_bar'
+                # Dec 7 fix (ChatGPT review): never back-fill. Only trade a signal while it is fresh, at the price we can get now
+                elif now - (F['t'] + 3600) > LATE_MAX: action = 'missed_late'
                 else:
-                    e = nxt[0]['o']; a = F['atr']
+                    e = nxt[0]['c']; a = F['atr']        # current price of the forming bar = price at decision time
                     sl, tp = (e - a, e + RR * a) if side == 'BUY' else (e + a, e - RR * a)
                     sl, tp = round(sl, 6), round(tp, 6)
                     state['open'][sym] = {'side': side, 'signal_t': F['t'], 'entry_t': nxt[0]['t'], 'entry': e, 'sl': sl, 'tp': tp,
-                                          'atr': a, 'pred': round(best, 3), 'risk_usd': round(state['balance'] * RISK_PCT / 100, 2)}
+                                          'atr': a, 'decision_t': int(now), 'pred': round(best, 3), 'risk_usd': round(state['balance'] * RISK_PCT / 100, 2)}
                     action = 'OPEN ' + side; wc[bw] = wc.get(bw, 0) + 1; state.setdefault('last_signal', {})[sym] = F['t']
                     print(f'OPEN {sym} {side} @ {e} SL {sl} TP {tp} P {best:.3f} thr {thr:.3f}')
             append_csv('signals.csv', ['run_utc', 'symbol', 'bar_utc', 'pred_long', 'pred_short', 'thr', 'action'],

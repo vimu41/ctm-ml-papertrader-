@@ -115,8 +115,9 @@ def run(now):
                 if s in state['open']: action = 'skip_has_pos'
                 elif len(state['open']) >= MAX_OPEN: action = 'skip_max_open'
                 elif not len(nxt): action = 'skip_no_next_bar'
+                elif now - (t + 3600) > 30 * 60: action = 'missed_late'   # Dec 7 fix: no back-fill
                 else:
-                    e = float(nxt.open.iloc[0]); rp = float(atr[i]) * SLM
+                    e = float(nxt.close.iloc[0]); rp = float(atr[i]) * SLM
                     state['open'][s] = {'signal_t': t, 'entry_t': t + 3600, 'entry': e, 'sl': round(e - rp, 8), 'tp': round(e + RR * rp, 8),
                                         'risk_px': rp, 'pred': round(float(p), 3), 'risk_usd': round(state['balance'] * RISK_PCT / 100, 2)}
                     action = 'OPEN BUY'; print(f'OPEN {s} @ {e} pred {p:.3f}')
