@@ -1,7 +1,13 @@
 """Boom/Crash daily candles as far back as Deriv serves (to test the D1 drift lead on more than 1 year)."""
 import csv, json, os, time, websocket
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'history')
-ws = websocket.create_connection('wss://ws.derivws.com/websockets/v3?app_id=1089', timeout=60)
+ws = None
+for _ in range(3):
+    for url in ('wss://ws.derivws.com/websockets/v3?app_id=1089', 'wss://api.derivws.com/trading/v1/options/ws/public'):
+        try: ws = websocket.create_connection(url, timeout=60); break
+        except Exception as e: print('fail', url, e)
+    if ws: break
+    time.sleep(20)
 for s in ['BOOM1000', 'BOOM500', 'BOOM300N', 'CRASH1000', 'CRASH500', 'CRASH300N', 'BOOM600', 'CRASH600', 'BOOM900', 'CRASH900']:
     rows = {}; end = 'latest'
     for _ in range(5):
