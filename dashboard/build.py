@@ -47,12 +47,43 @@ def trend():
             'last_run': st.get('last_run'), 'positions': list(last.values()), 'equity': [{'t': k, 'bal': v} for k, v in sorted(daily.items())]}
 
 
+def trend_v2():
+    f = os.path.join(ROOT, 'trend_v2', 'data'); st = json.load(open(os.path.join(f, 'state.json'))) if os.path.exists(os.path.join(f, 'state.json')) else {}
+    pos = rows(os.path.join(f, 'positions.csv')); last = {}
+    for r in pos: last[r['market']] = r
+    daily = {}
+    for r in pos: daily[r['date']] = None
+    eq = rows(os.path.join(f, 'equity.csv')); bal = 10000.0; curve = {}
+    for r in eq: bal += float(r['pnl_usd']); curve[r['date']] = round(bal, 2)
+    return {'balance': st.get('balance', 10000), 'started': st.get('started'), 'last_run': st.get('last_run'),
+            'positions': list(last.values()), 'equity': [{'t': k, 'bal': v} for k, v in sorted(curve.items())]}
+
+
+def bc_d1():
+    import math
+    f = os.path.join(ROOT, 'bc_d1', 'data'); st = json.load(open(os.path.join(f, 'state.json'))) if os.path.exists(os.path.join(f, 'state.json')) else {}
+    eq = rows(os.path.join(f, 'equity.csv')); R, last, daily = {}, {}, {}
+    for r in eq:
+        last[r['index']] = r; daily[r['date']] = float(r['balance_after'])
+        if float(r['notional_held']) > 0: R.setdefault(r['index'], []).append(float(r['drift_ret_pct']) / 100 - 0.075 / 365)
+    idx, ts = [], []
+    for s in ['BOOM300N', 'CRASH300N', 'BOOM500', 'CRASH500', 'BOOM600', 'CRASH600', 'BOOM900', 'CRASH900', 'BOOM1000', 'CRASH1000']:
+        x = R.get(s, []); t = None
+        if len(x) > 2:
+            m = sum(x) / len(x); sd = math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1)) or 1e-9; t = m / sd * math.sqrt(len(x)); ts.append(t)
+        idx.append({'index': s, 'side': 'SELL' if s.startswith('BOOM') else 'BUY', 'days': len(x), 'ret_pct': round(sum(x) * 100, 2),
+                    't': None if t is None else round(t, 2), 'close': (last.get(s) or {}).get('close'), 'notional': st.get('notional', {}).get(s)})
+    return {'balance': st.get('balance', 10000), 'started': st.get('started'), 'last_run': st.get('last_run'), 'indices': idx,
+            'combined_t': round(sum(ts) / math.sqrt(len(ts)), 2) if ts else None, 'days': max((len(v) for v in R.values()), default=0),
+            'equity': [{'t': k, 'bal': v} for k, v in sorted(daily.items())]}
+
+
 out = {'built_utc': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M'),
        'forex': bot('Forex ML v3 (H1, 15 pairs, $2 risk : $3 target)', os.path.join(ROOT, 'data'), 0.03, 0.48, True, prob=True),
        'forex_v2': bot('Forex ML v2 (H1, 15 pairs, 2:1, original model)', os.path.join(ROOT, 'fx_v2', 'data'), 0.12, 0.10, True),
        'forex_v3_50': bot('Forex ML v3-50 (v3 rule, targets of 50+ pips only)', os.path.join(ROOT, 'fx_v3_50', 'data'), 0.19, 0.46, True, prob=True),
        'forex_v3_50_meta': bot('Forex ML v3-50 Meta (v3-50 + meta filter, weaker half skipped)', os.path.join(ROOT, 'fx_v3_50_meta', 'data'), 0.37, 0.46, True, prob=True),
-       'trend': trend(),
+       'trend': trend(), 'trend_v2': trend_v2(), 'bc_d1': bc_d1(),
        'deriv': bot('Deriv CV 01 (ICT OTE, 10 volatility indices)', os.path.join(ROOT, 'deriv', 'data'), 0.14, 0.62, True, prob=True),
        'crypto': bot('Crypto ML (1h, 10 coins, long only)', os.path.join(ROOT, 'crypto', 'data'), 0.07, 0.20, False),
        'whales': list(lw.values()), 'whale_history': whales[-240:]}
