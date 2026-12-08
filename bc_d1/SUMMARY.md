@@ -1,6 +1,6 @@
 # Boom/Crash D1 drift paper bot (separate experiment)
 
-Started 2026-12-07 · last run 2026-12-08 22:12 UTC · paper balance **$9,974.18** (start $10,000)
+Started 2026-12-07 · last run 2026-12-08 23:09 UTC · paper balance **$9,974.18** (start $10,000)
 
 | Index | Days | Drift return (net of swap) | t-stat |
 |---|---|---|---|
