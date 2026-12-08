@@ -132,6 +132,8 @@ def run(feed, now):
             if side:
                 nxt = [b for b in B if b['t'] == bar['t'] + 3600]
                 if sym in state['open']: action = 'skip_has_pos'
+                # Dec 8 fix (owner ok): 48-bar per-index cooldown after each entry, same as the backtest (busy = i + HOLD)
+                elif bar['t'] <= state.setdefault('last_signal', {}).get(sym, 0) + HOLD * 3600: action = 'skip_cooldown'
                 elif not nxt: action = 'skip_no_next_bar'
                 elif now - (bar['t'] + 3600) > 30 * 60: action = 'missed_late'   # Dec 7 fix: no back-fill
                 else:
@@ -140,6 +142,7 @@ def run(feed, now):
                     state['open'][sym] = {'side': side, 'signal_t': bar['t'], 'entry_t': nxt[0]['t'], 'entry': e,
                                           'sl': round(sl, 4), 'tp': round(tp, 4), 'atr': a, 'pred': round(info['retr'], 3),
                                           'risk_usd': round(state['balance'] * RISK_PCT / 100, 2)}
+                    state.setdefault('last_signal', {})[sym] = bar['t']
                     action = 'OPEN ' + side; print(f'OPEN {sym} {side} @ {e} SL {sl:.4f} TP {tp:.4f} retr {info["retr"]:.2f}')
             r = round(info['retr'], 4)
             append_csv('signals.csv', SIG_COLS, {'run_utc': utc(now), 'symbol': sym, 'bar_utc': utc(bar['t']),
