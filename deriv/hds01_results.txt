@@ -1,0 +1,54 @@
+{'index': 'CRASH300N', 'variant': 'V3', 'baskets': 11, 'basket_total_pct': np.float64(-1.64), 'basket_t': np.float64(-0.15), 'legs': 5, 'leg_avg_pct': np.float64(-0.0418), 'null_leg_avg_pct': np.float64(-0.0317), 'p_vs_random': np.float64(0.46)}
+{'index': 'CRASH500', 'variant': 'V0', 'baskets': 15, 'basket_total_pct': np.float64(1.88), 'basket_t': np.float64(0.45), 'legs': 0, 'leg_avg_pct': None}
+{'index': 'CRASH500', 'variant': 'V1', 'baskets': 19, 'basket_total_pct': np.float64(-0.51), 'basket_t': np.float64(-0.2), 'legs': 24, 'leg_avg_pct': np.float64(-0.0145), 'null_leg_avg_pct': np.float64(-0.0156), 'p_vs_random': np.float64(0.395)}
+{'index': 'CRASH500', 'variant': 'V2', 'baskets': 15, 'basket_total_pct': np.float64(1.88), 'basket_t': np.float64(0.45), 'legs': 0, 'leg_avg_pct': None}
+{'index': 'CRASH500', 'variant': 'V3', 'baskets': 18, 'basket_total_pct': np.float64(0.77), 'basket_t': np.float64(0.22), 'legs': 17, 'leg_avg_pct': np.float64(-0.0395), 'null_leg_avg_pct': np.float64(-0.0156), 'p_vs_random': np.float64(1.0)}
+{'index': 'CRASH1000', 'variant': 'V0', 'baskets': 9, 'basket_total_pct': np.float64(-1.87), 'basket_t': np.float64(-1.02), 'legs': 0, 'leg_avg_pct': None}
+{'index': 'CRASH1000', 'variant': 'V1', 'baskets': 12, 'basket_total_pct': np.float64(-1.7), 'basket_t': np.float64(-2.14), 'legs': 22, 'leg_avg_pct': np.float64(-0.0161), 'null_leg_avg_pct': np.float64(-0.0151), 'p_vs_random': np.float64(0.575)}
+{'index': 'CRASH1000', 'variant': 'V2', 'baskets': 9, 'basket_total_pct': np.float64(-1.87), 'basket_t': np.float64(-1.02), 'legs': 0, 'leg_avg_pct': None}
+{'index': 'CRASH1000', 'variant': 'V3', 'baskets': 10, 'basket_total_pct': np.float64(-1.51), 'basket_t': np.float64(-1.09), 'legs': 9, 'leg_avg_pct': np.float64(-0.021), 'null_leg_avg_pct': np.float64(-0.0151), 'p_vs_random': np.float64(0.9)}
+
+    index variant  baskets  basket_total_pct  basket_t  legs  leg_avg_pct  null_leg_avg_pct  p_vs_random
+ BOOM300N      V0       19             23.55      1.49     0          NaN               NaN          NaN
+ BOOM300N      V1       23             25.88      1.90    43      -0.0405           -0.0339        0.645
+ BOOM300N      V2       19             23.55      1.49     0          NaN               NaN          NaN
+ BOOM300N      V3       22             29.50      2.05    16      -0.0753           -0.0364        0.895
+  BOOM500      V0       20             -2.77     -0.65     0          NaN               NaN          NaN
+  BOOM500      V1       26             -1.74     -0.46    38      -0.0103           -0.0163        0.100
+  BOOM500      V2       20             -2.77     -0.65     0          NaN               NaN          NaN
+  BOOM500      V3       23             -1.84     -0.44    13      -0.0072           -0.0157        0.190
+ BOOM1000      V0       18              0.57      0.18     0          NaN               NaN          NaN
+ BOOM1000      V1       22             -1.87     -0.82    30      -0.0098           -0.0149        0.075
+ BOOM1000      V2       18              0.57      0.18     0          NaN               NaN          NaN
+ BOOM1000      V3       17              0.70      0.27    13       0.0063           -0.0154        0.000
+CRASH300N      V0       11             -2.07     -0.19     0          NaN               NaN          NaN
+CRASH300N      V1       12              6.22      0.66    16      -0.0271           -0.0323        0.395
+CRASH300N      V2       11             -2.07     -0.19     0          NaN               NaN          NaN
+CRASH300N      V3       11             -1.64     -0.15     5      -0.0418           -0.0317        0.460
+ CRASH500      V0       15              1.88      0.45     0          NaN               NaN          NaN
+ CRASH500      V1       19             -0.51     -0.20    24      -0.0145           -0.0156        0.395
+ CRASH500      V2       15              1.88      0.45     0          NaN               NaN          NaN
+ CRASH500      V3       18              0.77      0.22    17      -0.0395           -0.0156        1.000
+CRASH1000      V0        9             -1.87     -1.02     0          NaN               NaN          NaN
+CRASH1000      V1       12             -1.70     -2.14    22      -0.0161           -0.0151        0.575
+CRASH1000      V2        9             -1.87     -1.02     0          NaN               NaN          NaN
+CRASH1000      V3       10             -1.51     -1.09     9      -0.0210           -0.0151        0.900
+
+Portfolio of 6 indices by variant (sum of basket results, % of one lot notional):
+         baskets  basket_total_pct  legs
+variant                                 
+V0            92             19.29     0
+V1           114             26.28   173
+V2            92             19.29     0
+V3           101             25.98    73
+
+Pass bar (pre-registered with ChatGPT/Gemini): spike legs beat random timing (p < 0.05 on most indices) AND the full system beats V0 drift-only.
+
+Reading (9 Dec):
+- V2 (level + compression <= 0.65) never triggered on these 45 days -> identical to V0.
+- Spike legs lose on average on every index and variant (-0.007% to -0.075% per leg after costs) and do not beat
+  random timing (p 0.08-1.0) except BOOM1000 V3 (13 legs, p 0.000): 1 of 10 tests, as expected by chance.
+- Portfolio totals are positive only because of BOOM300N (+23.6% drift-only), the same index whose price fell 85%
+  over the year. Without BOOM300N: V0 -4.3%, V1 +0.4%, V3 -3.5%.
+- Verdict vs the pre-registered bar: FAIL (spike trigger does not beat random; system does not beat drift-only
+  in a way that is not explained by one index's path).
