@@ -1,0 +1,52 @@
+    index  hold_min  touches  spike_chance_at_line  spike_chance_any_minute  avg_trade_at_line_pct  avg_trade_any_minute_pct  t_stat
+ BOOM300N        15     1589                  38.4                     38.6                -0.0005                   -0.0013    0.07
+ BOOM300N        60     1589                  86.2                     84.4                 0.0054                   -0.0112    0.95
+  BOOM500        15     8141                  52.6                     52.6                 0.0003                    0.0004   -0.06
+  BOOM500        60     8122                  94.7                     94.6                 0.0040                    0.0005    1.75
+ BOOM1000        15     9421                  45.6                     46.2                 0.0003                    0.0005   -0.18
+ BOOM1000        60     9421                  90.3                     91.4                -0.0012                    0.0010   -1.42
+CRASH300N        15     3108                  40.0                     38.9                -0.0082                   -0.0010   -0.82
+CRASH300N        60     3108                  87.8                     85.7                 0.0052                    0.0013    0.30
+ CRASH500        15     9522                  53.9                     52.2                 0.0026                   -0.0005    2.21
+ CRASH500        60     9522                  96.0                     94.8                 0.0071                   -0.0019    4.89
+CRASH1000        15    11266                  48.7                     47.1                 0.0039                    0.0015    2.54
+CRASH1000        60    11265                  92.9                     92.7                 0.0065                    0.0048    1.38
+
+Is a spike "due" after a long drift? (spike chance in the next 15 min, by time since the last spike)
+    index minutes_since_last_spike  cases  spike_in_next_15min_pct
+ BOOM300N                     0-15  23760                     40.8
+ BOOM300N                    15-60  30595                     38.0
+ BOOM300N                   60-180   9589                     37.7
+ BOOM300N                    180-+    612                     16.3
+  BOOM500                     0-15  32539                     52.6
+  BOOM500                    15-60  28530                     53.2
+  BOOM500                   60-180   3518                     50.8
+ BOOM1000                     0-15  28632                     45.9
+ BOOM1000                    15-60  30309                     48.3
+ BOOM1000                   60-180   5589                     41.4
+ BOOM1000                    180-+     56                     28.6
+CRASH300N                     0-15  23871                     39.3
+CRASH300N                    15-60  31359                     39.2
+CRASH300N                   60-180   9089                     37.2
+CRASH300N                    180-+    255                     38.4
+ CRASH500                     0-15  32371                     52.6
+ CRASH500                    15-60  28837                     52.2
+ CRASH500                   60-180   3331                     54.4
+CRASH1000                     0-15  28994                     46.7
+CRASH1000                    15-60  30780                     47.4
+CRASH1000                   60-180   4693                     49.4
+CRASH1000                    180-+     97                     42.3
+
+Read: an edge needs spike_chance_at_line clearly above spike_chance_any_minute AND avg_trade_at_line > 0 with t_stat > 2 on most indices.
+
+Non-overlapping check (one touch, then skip the holding window; removes double counting):
+    index  hold_min  touches  avg_trade_at_line_pct  avg_trade_any_minute_pct  t_stat
+  BOOM500        15     1291                 0.0014                    0.0004    0.26
+  BOOM500        60      507                 0.0009                    0.0005    0.05
+ CRASH500        15     1332                 0.0009                   -0.0005    0.39
+ CRASH500        60      492                 0.0043                   -0.0019    0.78
+CRASH1000        15     1236                 0.0042                    0.0015    0.93
+CRASH1000        60      468                 0.0107                    0.0048    0.96
+ BOOM1000        15     1145                -0.0000                    0.0005   -0.16
+ BOOM1000        60      467                 0.0006                    0.0010   -0.06
+-> all t < 1: no edge once overlapping minutes are not counted many times.
