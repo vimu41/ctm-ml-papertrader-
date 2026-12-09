@@ -1,11 +1,11 @@
 # Gold + Crypto daily trend paper bot (time-series momentum)
 
-Started 2026-11-29 · last run 2026-12-08 23:09 UTC · paper balance **$10,114.06** (start $10,000)
+Started 2026-11-29 · last run 2026-12-09 00:09 UTC · paper balance **$10,132.40** (start $10,000)
 
 | Market | Weight (x budget) | Direction |
 |---|---|---|
-| BTCUSD | -0.200 | SHORT |
-| ETHUSD | -0.192 | SHORT |
+| BTCUSD | -0.201 | SHORT |
+| ETHUSD | -0.193 | SHORT |
 | XAUUSD | -0.407 | SHORT |
 | XAGUSD | -0.227 | SHORT |
 
