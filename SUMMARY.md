@@ -1,27 +1,22 @@
 # CTM ML v3 paper trading - live forward test (risk 1 ATR, target 1.5 ATR)
 
-Started 2026-11-10 04:10 UTC · last run 2026-12-15 17:01 UTC
+Started 2026-11-10 04:10 UTC · last run 2026-12-15 18:07 UTC
 
 | Metric | Value |
 |---|---|
-| Paper balance | $9,942.07 (start $10,000) |
-| Closed trades | 13 |
-| Win rate | 38% |
-| Average R per trade | -0.178 (v3 backtest: about +0.03, win 47%) |
-| Total R | -2.31 |
+| Paper balance | $9,913.99 (start $10,000) |
+| Closed trades | 14 |
+| Win rate | 36% |
+| Average R per trade | -0.246 (v3 backtest: about +0.03, win 47%) |
+| Total R | -3.44 |
 | Worst drawdown | -6.49 R |
-| Open trades | 1 |
-
-## Open trades
-
-| Symbol | Side | Entry (UTC) | Entry | SL | TP | Pred |
-|---|---|---|---|---|---|---|
-| EURAUD | SELL | 2026-12-15 17:00 | 1.67052 | 1.67283 | 1.66705 | 0.446 |
+| Open trades | 0 |
 
 ## Last 20 closed trades
 
 | Symbol | Side | Entry (UTC) | Exit (UTC) | Reason | R | $ |
 |---|---|---|---|---|---|---|
+| EURAUD | SELL | 2026-12-15 17:00 | 2026-12-15 18:00 | SL | -1.13 | -28.08 |
 | USDCAD | SELL | 2026-12-14 16:00 | 2026-12-14 23:00 | TP | 1.367 | 33.86 |
 | AUDUSD | BUY | 2026-12-01 00:00 | 2026-12-01 03:00 | TP | 1.355 | 33.44 |
 | AUDUSD | BUY | 2026-11-30 12:00 | 2026-11-30 16:00 | SL | -1.163 | -28.8 |
