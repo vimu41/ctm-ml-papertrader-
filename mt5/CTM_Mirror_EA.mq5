@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| CTM_Mirror_EA.mq5  —  DEMO ONLY                                   |
+//| CTM_Mirror_EA.mq5  -  DEMO ONLY                                   |
 //| Mirrors the GitHub paper bots onto the MT5 demo account so the   |
 //| owner can SEE and supervise every trade in MT5.                  |
 //|                                                                  |
