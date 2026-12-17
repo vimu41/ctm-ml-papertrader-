@@ -1,27 +1,22 @@
 # CTM ML v3 paper trading - live forward test (risk 1 ATR, target 1.5 ATR)
 
-Started 2026-11-10 04:10 UTC · last run 2026-12-17 12:07 UTC
+Started 2026-11-10 04:10 UTC · last run 2026-12-17 13:07 UTC
 
 | Metric | Value |
 |---|---|
-| Paper balance | $9,854.36 (start $10,000) |
-| Closed trades | 16 |
-| Win rate | 31% |
-| Average R per trade | -0.366 (v3 backtest: about +0.03, win 47%) |
-| Total R | -5.85 |
-| Worst drawdown | -7.30 R |
-| Open trades | 1 |
-
-## Open trades
-
-| Symbol | Side | Entry (UTC) | Entry | SL | TP | Pred |
-|---|---|---|---|---|---|---|
-| AUDUSD | SELL | 2026-12-17 11:00 | 0.64195 | 0.64306 | 0.64029 | 0.453 |
+| Paper balance | $9,826.38 (start $10,000) |
+| Closed trades | 17 |
+| Win rate | 29% |
+| Average R per trade | -0.411 (v3 backtest: about +0.03, win 47%) |
+| Total R | -6.99 |
+| Worst drawdown | -8.44 R |
+| Open trades | 0 |
 
 ## Last 20 closed trades
 
 | Symbol | Side | Entry (UTC) | Exit (UTC) | Reason | R | $ |
 |---|---|---|---|---|---|---|
+| AUDUSD | SELL | 2026-12-17 11:00 | 2026-12-17 13:00 | SL | -1.135 | -27.98 |
 | EURUSD | SELL | 2026-12-17 10:00 | 2026-12-17 11:00 | SL | -1.147 | -28.34 |
 | EURGBP | SELL | 2026-12-15 20:00 | 2026-12-16 08:00 | SL | -1.263 | -31.29 |
 | EURAUD | SELL | 2026-12-15 17:00 | 2026-12-15 18:00 | SL | -1.13 | -28.08 |
