@@ -1,0 +1,153 @@
+ZigZag 2.0xATR(14) on 23 daily markets (2003-2026): 5008 completed pullbacks (retracement <100%)
+
+TEST 1 - where do pullbacks END? (density in +-2% band vs the two neighbouring bands)
+  FIB  0.236: in band    66  neighbours avg    62.0  ratio  1.06  z +0.41
+  FIB  0.382: in band   198  neighbours avg   191.0  ratio  1.04  z +0.41
+  FIB  0.500: in band   252  neighbours avg   271.0  ratio  0.93  z -0.94
+  FIB  0.618: in band   298  neighbours avg   305.0  ratio  0.98  z -0.33
+  FIB  0.786: in band   309  neighbours avg   319.0  ratio  0.97  z -0.46
+  ctrl 0.300: in band   117  neighbours avg   119.5  ratio  0.98  z -0.19
+  ctrl 0.440: in band   262  neighbours avg   239.5  ratio  1.09  z +1.19
+  ctrl 0.560: in band   293  neighbours avg   279.5  ratio  1.05  z +0.66
+  ctrl 0.700: in band   308  neighbours avg   318.5  ratio  0.97  z -0.48
+  median retracement: 0.672
+
+TEST 2 - after price TOUCHES a level, does the trend resume (reach old high B) before full reversal (reach A)?
+  random-walk expectation from a retrace r = 1 - r.  'edge' = actual - expected.
+       level 0.20: n    54  resumes  92.6%  random  80.0%  edge +12.6%  z +2.31
+       level 0.22: n    98  resumes  89.8%  random  78.0%  edge +11.8%  z +2.82
+  FIB* level 0.24: n   151  resumes  83.4%  random  76.0%  edge  +7.4%  z +2.14
+       level 0.26: n   215  resumes  80.5%  random  74.0%  edge  +6.5%  z +2.16
+       level 0.28: n   295  resumes  77.3%  random  72.0%  edge  +5.3%  z +2.02
+       level 0.30: n   409  resumes  76.0%  random  70.0%  edge  +6.0%  z +2.67
+       level 0.32: n   522  resumes  73.8%  random  68.0%  edge  +5.8%  z +2.82
+       level 0.34: n   629  resumes  69.2%  random  66.0%  edge  +3.2%  z +1.67
+       level 0.36: n   761  resumes  67.7%  random  64.0%  edge  +3.7%  z +2.11
+  FIB* level 0.38: n   894  resumes  65.5%  random  62.0%  edge  +3.5%  z +2.19
+       level 0.40: n  1014  resumes  62.2%  random  60.0%  edge  +2.2%  z +1.45
+       level 0.42: n  1187  resumes  60.6%  random  58.0%  edge  +2.6%  z +1.80
+       level 0.44: n  1282  resumes  57.6%  random  56.0%  edge  +1.6%  z +1.19
+       level 0.46: n  1438  resumes  54.7%  random  54.0%  edge  +0.7%  z +0.55
+       level 0.48: n  1563  resumes  52.6%  random  52.0%  edge  +0.6%  z +0.47
+  FIB* level 0.50: n  1749  resumes  51.3%  random  50.0%  edge  +1.3%  z +1.12
+       level 0.52: n  1926  resumes  49.0%  random  48.0%  edge  +1.0%  z +0.84
+       level 0.54: n  2076  resumes  47.5%  random  46.0%  edge  +1.5%  z +1.37
+       level 0.56: n  2223  resumes  45.2%  random  44.0%  edge  +1.2%  z +1.15
+       level 0.58: n  2369  resumes  43.3%  random  42.0%  edge  +1.3%  z +1.25
+       level 0.60: n  2522  resumes  41.2%  random  40.0%  edge  +1.2%  z +1.19
+  FIB* level 0.62: n  2638  resumes  38.9%  random  38.0%  edge  +0.9%  z +0.90
+       level 0.64: n  2794  resumes  37.1%  random  36.0%  edge  +1.1%  z +1.23
+       level 0.66: n  2893  resumes  34.6%  random  34.0%  edge  +0.6%  z +0.64
+       level 0.68: n  2993  resumes  32.4%  random  32.0%  edge  +0.4%  z +0.52
+       level 0.70: n  3100  resumes  30.2%  random  30.0%  edge  +0.2%  z +0.27
+       level 0.72: n  3247  resumes  28.5%  random  28.0%  edge  +0.5%  z +0.66
+       level 0.74: n  3366  resumes  26.9%  random  26.0%  edge  +0.9%  z +1.17
+       level 0.76: n  3463  resumes  25.0%  random  24.0%  edge  +1.0%  z +1.35
+  FIB* level 0.78: n  3560  resumes  23.1%  random  22.0%  edge  +1.1%  z +1.65
+       level 0.80: n  3626  resumes  21.2%  random  20.0%  edge  +1.2%  z +1.82
+       level 0.82: n  3741  resumes  19.6%  random  18.0%  edge  +1.6%  z +2.54
+
+  average edge at Fibonacci-nearest levels: +2.87%   at all other levels: +2.82%
+
+ZigZag 3.0xATR(14) on 23 daily markets (2003-2026): 2422 completed pullbacks (retracement <100%)
+
+TEST 1 - where do pullbacks END? (density in +-2% band vs the two neighbouring bands)
+  FIB  0.236: in band    28  neighbours avg    28.0  ratio  1.00  z +0.00
+  FIB  0.382: in band    90  neighbours avg    98.5  ratio  0.91  z -0.70
+  FIB  0.500: in band   134  neighbours avg   133.0  ratio  1.01  z +0.07
+  FIB  0.618: in band   141  neighbours avg   140.5  ratio  1.00  z +0.03
+  FIB  0.786: in band   147  neighbours avg   149.0  ratio  0.99  z -0.13
+  ctrl 0.300: in band    60  neighbours avg    50.5  ratio  1.19  z +1.09
+  ctrl 0.440: in band   140  neighbours avg   118.5  ratio  1.18  z +1.61
+  ctrl 0.560: in band   140  neighbours avg   142.0  ratio  0.99  z -0.14
+  ctrl 0.700: in band   155  neighbours avg   144.5  ratio  1.07  z +0.71
+  median retracement: 0.674
+
+TEST 2 - after price TOUCHES a level, does the trend resume (reach old high B) before full reversal (reach A)?
+  random-walk expectation from a retrace r = 1 - r.  'edge' = actual - expected.
+       level 0.20: n    20  resumes 100.0%  random  80.0%  edge +20.0%  z +2.24
+       level 0.22: n    40  resumes  92.5%  random  78.0%  edge +14.5%  z +2.21
+  FIB* level 0.24: n    62  resumes  90.3%  random  76.0%  edge +14.3%  z +2.64
+       level 0.26: n    92  resumes  85.9%  random  74.0%  edge +11.9%  z +2.60
+       level 0.28: n   126  resumes  82.5%  random  72.0%  edge +10.5%  z +2.63
+       level 0.30: n   161  resumes  82.0%  random  70.0%  edge +12.0%  z +3.32
+       level 0.32: n   230  resumes  79.1%  random  68.0%  edge +11.1%  z +3.62
+       level 0.34: n   292  resumes  75.3%  random  66.0%  edge  +9.3%  z +3.37
+       level 0.36: n   363  resumes  70.8%  random  64.0%  edge  +6.8%  z +2.70
+  FIB* level 0.38: n   440  resumes  67.3%  random  62.0%  edge  +5.3%  z +2.28
+       level 0.40: n   499  resumes  65.3%  random  60.0%  edge  +5.3%  z +2.43
+       level 0.42: n   575  resumes  62.3%  random  58.0%  edge  +4.3%  z +2.07
+       level 0.44: n   652  resumes  60.1%  random  56.0%  edge  +4.1%  z +2.12
+       level 0.46: n   750  resumes  55.9%  random  54.0%  edge  +1.9%  z +1.03
+       level 0.48: n   820  resumes  54.0%  random  52.0%  edge  +2.0%  z +1.16
+  FIB* level 0.50: n   893  resumes  53.0%  random  50.0%  edge  +3.0%  z +1.77
+       level 0.52: n   973  resumes  51.0%  random  48.0%  edge  +3.0%  z +1.86
+       level 0.54: n  1055  resumes  49.5%  random  46.0%  edge  +3.5%  z +2.27
+       level 0.56: n  1117  resumes  47.0%  random  44.0%  edge  +3.0%  z +2.02
+       level 0.58: n  1188  resumes  44.8%  random  42.0%  edge  +2.8%  z +1.94
+       level 0.60: n  1271  resumes  42.0%  random  40.0%  edge  +2.0%  z +1.47
+  FIB* level 0.62: n  1326  resumes  40.1%  random  38.0%  edge  +2.1%  z +1.59
+       level 0.64: n  1398  resumes  38.6%  random  36.0%  edge  +2.6%  z +2.05
+       level 0.66: n  1471  resumes  36.4%  random  34.0%  edge  +2.4%  z +1.92
+       level 0.68: n  1538  resumes  34.7%  random  32.0%  edge  +2.7%  z +2.23
+       level 0.70: n  1567  resumes  31.5%  random  30.0%  edge  +1.5%  z +1.26
+       level 0.72: n  1623  resumes  29.5%  random  28.0%  edge  +1.5%  z +1.30
+       level 0.74: n  1688  resumes  27.7%  random  26.0%  edge  +1.7%  z +1.56
+       level 0.76: n  1745  resumes  25.7%  random  24.0%  edge  +1.7%  z +1.69
+  FIB* level 0.78: n  1812  resumes  24.1%  random  22.0%  edge  +2.1%  z +2.18
+       level 0.80: n  1861  resumes  22.0%  random  20.0%  edge  +2.0%  z +2.19
+       level 0.82: n  1911  resumes  20.0%  random  18.0%  edge  +2.0%  z +2.32
+
+  average edge at Fibonacci-nearest levels: +5.36%   at all other levels: +5.41%
+
+ZigZag 4.0xATR(14) on 23 daily markets (2003-2026): 1412 completed pullbacks (retracement <100%)
+
+TEST 1 - where do pullbacks END? (density in +-2% band vs the two neighbouring bands)
+  FIB  0.236: in band    15  neighbours avg    14.0  ratio  1.07  z +0.22
+  FIB  0.382: in band    52  neighbours avg    52.5  ratio  0.99  z -0.06
+  FIB  0.500: in band    93  neighbours avg    77.5  ratio  1.20  z +1.44
+  FIB  0.618: in band    95  neighbours avg    83.0  ratio  1.14  z +1.08
+  FIB  0.786: in band    79  neighbours avg    90.0  ratio  0.88  z -0.95
+  ctrl 0.300: in band    17  neighbours avg    37.5  ratio  0.45  z -2.73
+  ctrl 0.440: in band    65  neighbours avg    65.5  ratio  0.99  z -0.05
+  ctrl 0.560: in band    80  neighbours avg    87.0  ratio  0.92  z -0.61
+  ctrl 0.700: in band    94  neighbours avg    89.0  ratio  1.06  z +0.43
+  median retracement: 0.67
+
+TEST 2 - after price TOUCHES a level, does the trend resume (reach old high B) before full reversal (reach A)?
+  random-walk expectation from a retrace r = 1 - r.  'edge' = actual - expected.
+       level 0.20: n    16  resumes  93.8%  random  80.0%  edge +13.7%  z +1.37
+       level 0.22: n    27  resumes  92.6%  random  78.0%  edge +14.6%  z +1.83
+  FIB* level 0.24: n    39  resumes  94.9%  random  76.0%  edge +18.9%  z +2.76
+       level 0.26: n    47  resumes  89.4%  random  74.0%  edge +15.4%  z +2.40
+       level 0.28: n    66  resumes  78.8%  random  72.0%  edge  +6.8%  z +1.23
+       level 0.30: n    92  resumes  78.3%  random  70.0%  edge  +8.3%  z +1.73
+       level 0.32: n   130  resumes  76.2%  random  68.0%  edge  +8.2%  z +1.99
+       level 0.34: n   151  resumes  72.8%  random  66.0%  edge  +6.8%  z +1.78
+       level 0.36: n   193  resumes  70.5%  random  64.0%  edge  +6.5%  z +1.87
+  FIB* level 0.38: n   242  resumes  67.8%  random  62.0%  edge  +5.8%  z +1.85
+       level 0.40: n   276  resumes  66.3%  random  60.0%  edge  +6.3%  z +2.14
+       level 0.42: n   318  resumes  64.5%  random  58.0%  edge  +6.5%  z +2.34
+       level 0.44: n   372  resumes  61.0%  random  56.0%  edge  +5.0%  z +1.95
+       level 0.46: n   425  resumes  57.2%  random  54.0%  edge  +3.2%  z +1.31
+       level 0.48: n   484  resumes  55.8%  random  52.0%  edge  +3.8%  z +1.67
+  FIB* level 0.50: n   539  resumes  53.6%  random  50.0%  edge  +3.6%  z +1.68
+       level 0.52: n   592  resumes  49.5%  random  48.0%  edge  +1.5%  z +0.73
+       level 0.54: n   632  resumes  47.6%  random  46.0%  edge  +1.6%  z +0.82
+       level 0.56: n   670  resumes  45.2%  random  44.0%  edge  +1.2%  z +0.64
+       level 0.58: n   700  resumes  43.3%  random  42.0%  edge  +1.3%  z +0.69
+       level 0.60: n   766  resumes  43.0%  random  40.0%  edge  +3.0%  z +1.67
+  FIB* level 0.62: n   817  resumes  41.1%  random  38.0%  edge  +3.1%  z +1.84
+       level 0.64: n   856  resumes  38.4%  random  36.0%  edge  +2.4%  z +1.48
+       level 0.66: n   889  resumes  36.2%  random  34.0%  edge  +2.2%  z +1.40
+       level 0.68: n   930  resumes  35.4%  random  32.0%  edge  +3.4%  z +2.21
+       level 0.70: n   968  resumes  33.4%  random  30.0%  edge  +3.4%  z +2.29
+       level 0.72: n   999  resumes  31.1%  random  28.0%  edge  +3.1%  z +2.20
+       level 0.74: n  1048  resumes  29.3%  random  26.0%  edge  +3.3%  z +2.43
+       level 0.76: n  1086  resumes  26.6%  random  24.0%  edge  +2.6%  z +2.02
+  FIB* level 0.78: n  1117  resumes  25.0%  random  22.0%  edge  +3.0%  z +2.40
+       level 0.80: n  1141  resumes  22.6%  random  20.0%  edge  +2.6%  z +2.21
+       level 0.82: n  1153  resumes  19.9%  random  18.0%  edge  +1.9%  z +1.72
+
+  average edge at Fibonacci-nearest levels: +6.87%   at all other levels: +5.13%
+
