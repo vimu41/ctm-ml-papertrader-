@@ -1,6 +1,6 @@
 # CTM crypto paper trading (experimental)
 
-Started 2026-11-15 18:50 UTC · last run 2026-12-18 18:08 UTC
+Started 2026-11-15 18:50 UTC · last run 2026-12-18 19:08 UTC
 
 | Metric | Value |
 |---|---|
@@ -10,5 +10,10 @@ Started 2026-11-15 18:50 UTC · last run 2026-12-18 18:08 UTC
 | Average R per trade | -1.097 (backtest: about +0.07) |
 | Total R | -1.10 |
 | Worst drawdown | -1.10 R |
-| Open trades | 0 |
+| Open trades | 1 |
 
+## Open trades
+
+| Coin | Entry (UTC) | Entry | SL | TP | Pred |
+|---|---|---|---|---|---|
+| ETHUSDT | 2026-12-18 19:00 | 1502.49 | 1462.79428571 | 1581.88142857 | 0.254 |
