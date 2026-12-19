@@ -1,0 +1,27 @@
+A) OVERNIGHT vs INTRADAY (avg bp per day; tradable overnight = gross - 2bp - 1.4bp)
+  SP500   00-09: ON  -0.5 / ID  -0.6 | net ON  -3.9 t-15.6 || 10-17: ON  +0.9 / ID  +3.4 | net ON  -2.5 t-7.6 || 18-26: ON  +3.4 / ID  +1.0 | net ON  +0.0 t+0.0
+  NASDAQ  00-09: ON  +1.7 / ID  -5.2 | net ON  -1.7 t-0.8 || 10-17: ON  +3.3 / ID  +2.8 | net ON  -0.1 t-0.1 || 18-26: ON  +4.2 / ID  +2.3 | net ON  +0.8 t+0.4
+  DOW     00-09: ON  -0.9 / ID  +0.5 | net ON  -4.3 t-41.1 || 10-17: ON  +0.3 / ID  +3.9 | net ON  -3.1 t-14.3 || 18-26: ON  +2.3 / ID  +0.8 | net ON  -1.1 t-1.0
+  DAX     00-09: ON  +0.7 / ID  -1.2 | net ON  -2.7 t-3.1 || 10-17: ON  +4.6 / ID  -0.8 | net ON  +1.2 t+0.8 || 18-26: ON  +3.4 / ID  -0.4 | net ON  -0.0 t-0.0
+  FTSE    00-09: ON  -0.0 / ID  -0.8 | net ON  -3.4 t-128.9 || 10-17: ON  +0.0 / ID  +1.7 | net ON  -3.4 t-677.5 || 18-26: ON  +0.0 / ID  +1.4 | net ON  -3.4 t-81.8
+  NIKKEI  00-09: ON  +3.0 / ID  -5.4 | net ON  -0.4 t-0.3 || 10-17: ON  +5.7 / ID  -1.8 | net ON  +2.3 t+1.2 || 18-26: ON  +4.3 / ID  +0.2 | net ON  +0.9 t+0.5
+  HSI     00-09: ON  +3.9 / ID  -3.0 | net ON  +0.5 t+0.2 || 10-17: ON  +7.4 / ID  -5.8 | net ON  +4.0 t+2.2 || 18-26: ON  +2.8 / ID  -4.2 | net ON  -0.6 t-0.3
+  GLD     00-09: ON  +6.5 / ID  +0.4 | net ON  +3.1 t+1.2 || 10-17: ON  +0.7 / ID  +0.0 | net ON  -2.7 t-1.6 || 18-26: ON  +5.3 / ID  -0.9 | net ON  +1.9 t+1.1
+  TLT     00-09: ON  -0.0 / ID  +0.6 | net ON  -3.4 t-2.8 || 10-17: ON  -1.0 / ID  +2.8 | net ON  -4.4 t-3.3 || 18-26: ON  -2.3 / ID  +0.2 | net ON  -5.7 t-3.8
+  EEM     00-09: ON +11.2 / ID  -3.3 | net ON  +7.8 t+2.3 || 10-17: ON  +0.6 / ID  +0.0 | net ON  -2.8 t-1.2 || 18-26: ON  -0.2 / ID  +1.0 | net ON  -3.6 t-1.4
+  XLE     00-09: ON  +5.4 / ID  -1.7 | net ON  +2.0 t+1.1 || 10-17: ON  +0.4 / ID  +0.8 | net ON  -3.0 t-1.6 || 18-26: ON  +5.7 / ID  -2.4 | net ON  +2.3 t+0.9
+
+B) S&P QUARTERLY REBALANCE (3rd Friday Mar/Jun/Sep/Dec): avg return bp
+  SP500  Thu before     n 108 avg  +11.8 bp (all days +2.4)  t +0.79
+  SP500  rebalance Fri  n 108 avg  -12.7 bp (all days +2.4)  t -1.53
+  SP500  Mon after      n 107 avg   -3.1 bp (all days +2.4)  t -0.43
+  SP500  Tue after      n 107 avg  +12.4 bp (all days +2.4)  t +0.80
+  NASDAQ Thu before     n 108 avg   +2.3 bp (all days +2.9)  t -0.04
+  NASDAQ rebalance Fri  n 108 avg  -12.3 bp (all days +2.9)  t -1.26
+  NASDAQ Mon after      n 107 avg   +3.5 bp (all days +2.9)  t +0.03
+  NASDAQ Tue after      n 107 avg  +16.0 bp (all days +2.9)  t +0.80
+
+B2) BTC around quarterly futures expiry (last Friday of quarter): avg 1-day return bp
+  BTC week before (-5..-1)   n 240 avg  -23.4 bp vs all +10.3  t -1.47
+  BTC expiry day             n  47 avg  +19.4 bp vs all +10.3  t +0.19
+  BTC 3 days after           n 141 avg  +26.9 bp vs all +10.3  t +0.71
