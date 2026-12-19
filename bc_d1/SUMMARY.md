@@ -1,20 +1,20 @@
 # Boom/Crash D1 drift paper bot (separate experiment)
 
-Started 2026-12-07 · last run 2026-12-18 23:09 UTC · paper balance **$9,748.78** (start $10,000)
+Started 2026-12-07 · last run 2026-12-19 00:07 UTC · paper balance **$9,731.89** (start $10,000)
 
 | Index | Days | Drift return (net of swap) | t-stat |
 |---|---|---|---|
-| BOOM300N | 11 | -7.1% | -0.36 |
-| CRASH300N | 11 | -9.8% | -0.54 |
-| BOOM500 | 11 | -6.4% | -0.99 |
-| CRASH500 | 11 | +12.6% | +2.66 |
-| BOOM600 | 11 | +1.5% | +0.27 |
-| CRASH600 | 11 | -10.3% | -1.91 |
-| BOOM900 | 11 | -0.2% | -0.05 |
-| CRASH900 | 11 | -6.6% | -1.90 |
-| BOOM1000 | 11 | +1.5% | +0.67 |
-| CRASH1000 | 11 | -0.1% | -0.01 |
+| BOOM300N | 12 | -7.0% | -0.36 |
+| CRASH300N | 12 | -9.4% | -0.52 |
+| BOOM500 | 12 | -5.8% | -0.87 |
+| CRASH500 | 12 | +11.1% | +2.08 |
+| BOOM600 | 12 | -0.2% | -0.03 |
+| CRASH600 | 12 | -11.7% | -2.17 |
+| BOOM900 | 12 | +0.8% | +0.22 |
+| CRASH900 | 12 | -8.4% | -2.30 |
+| BOOM1000 | 12 | +2.7% | +1.11 |
+| CRASH1000 | 12 | +1.1% | +0.19 |
 
-**Combined t-stat: -0.69** after 11 days. Checkpoint at 90 days: keep only if combined t > +2.
+**Combined t-stat: -0.84** after 12 days. Checkpoint at 90 days: keep only if combined t > +2.
 
 History check before start: 1 year of data showed no edge on the 600/900 indices (t = -0.37); 300N profits looked like luck. Deriv states Boom/Crash are random with zero expected value. Paper only.
