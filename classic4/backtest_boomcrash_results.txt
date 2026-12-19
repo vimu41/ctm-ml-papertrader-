@@ -1,0 +1,19 @@
+index      trades trend range  win%    avgR random avgR
+BOOM1000      153    23   130  26.1  +0.246      +0.074   p(random>=strategy) 0.23
+BOOM300N      170    24   146  21.2  -0.060      -0.027   p(random>=strategy) 0.56
+BOOM500       152    19   133  18.4  -0.107      +0.077   p(random>=strategy) 0.68
+CRASH1000     155    31   124  22.6  -0.260      +0.108   p(random>=strategy) 0.92
+CRASH300N     187    21   166  24.6  +0.222      -0.057   p(random>=strategy) 0.10
+CRASH500      176    12   164  15.3  -0.291      -0.001   p(random>=strategy) 0.90
+stpRNG        194     9   185  22.7  +0.344      -0.077   p(random>=strategy) 0.02
+
+ALL: trades 1187  avgR +0.024  win 21.6%  t +0.31
+       count   mean
+mode               
+range   1048  0.025
+trend    139  0.015
+      count   mean
+sym               
+BOOM    475  0.024
+CRAS    518 -0.097
+stpR    194  0.344
