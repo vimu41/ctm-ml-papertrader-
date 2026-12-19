@@ -1,0 +1,12 @@
+Avg vol-normalised weekly return per active market-week (0.10 = 10% of a weekly sd), cost-adjusted, t by week-cluster
+  A contrarian extremes    lag1: n  7274 | 2003-12: -0.035 t-1.18 | 2013-19: +0.041 t+1.26 | 2020-26: -0.011 t-0.39
+  A contrarian extremes    lag2: n  7269 | 2003-12: -0.009 t-0.31 | 2013-19: +0.029 t+0.92 | 2020-26: -0.024 t-0.80
+  B forced-unwind          lag1: n  1670 | 2003-12: -0.016 t-0.31 | 2013-19: -0.069 t-1.31 | 2020-26: +0.065 t+1.17
+  B forced-unwind          lag2: n  1669 | 2003-12: +0.075 t+1.40 | 2013-19: -0.070 t-1.20 | 2020-26: +0.009 t+0.15
+  C follow spec flow       lag1: n  9900 | 2003-12: -0.048 t-2.16 | 2013-19: -0.051 t-2.01 | 2020-26: -0.074 t-2.66
+  C follow spec flow       lag2: n  9896 | 2003-12: -0.037 t-1.59 | 2013-19: -0.025 t-0.98 | 2020-26: +0.005 t+0.17
+
+Contrarian lag2 by market (avg, n):
+mkt     EURUSD   NZDUSD     GOLD      SOY   USDJPY   NATGAS    SUGAR     CORN   AUDUSD    UST10   COPPER   WHEAT      OIL    SP500     PLAT   GBPUSD   SILVER   USDCAD   COFFEE   NASDAQ   USDCHF     BTC
+mean    -0.113   -0.091   -0.061   -0.044   -0.027   -0.012   -0.011   -0.011   -0.004   -0.001    0.002    0.02    0.025    0.034    0.034    0.036    0.037    0.046    0.054    0.071    0.093   0.202
+count  262.000  262.000  360.000  384.000  368.000  448.000  446.000  364.000  261.000  383.000  385.000  374.00  285.000  313.000  281.000  289.000  333.000  266.000  456.000  376.000  289.000  84.000
