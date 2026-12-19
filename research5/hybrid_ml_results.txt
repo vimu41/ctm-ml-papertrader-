@@ -1,0 +1,42 @@
+samples 102,952  markets 18  features 22
+
+Out-of-sample 2010-2026: AUC 0.4961  (0.500 = no skill)   base rate up-first 0.502
+
+All trades are daily signals (overlapping), R net of cost. Compare:
+  RANDOM direction every day                 trades  78969  avgR -0.0275  win 49.4%  t(by year) -9.14  years+ 0/17
+  TREND baseline: sign of 126d momentum      trades  78960  avgR -0.0353  win 49.0%  t(by year) -2.69  years+ 4/17
+  ICHIMOKU rule: above cloud & T>K (mirror)  trades  53051  avgR -0.0543  win 47.9%  t(by year) -3.18  years+ 3/17
+  ML model: top/bottom 50% confidence        trades  78969  avgR -0.0305  win 49.4%  t(by year) -2.63  years+ 4/17
+  ML model: top/bottom 20% confidence        trades  31588  avgR -0.0371  win 49.1%  t(by year) -1.40  years+ 5/17
+  ML model: top/bottom 10% confidence        trades  15794  avgR -0.0466  win 48.7%  t(by year) -0.84  years+ 9/17
+  ML model: top/bottom 5% confidence         trades   7898  avgR -0.0732  win 47.2%  t(by year) -0.93  years+ 7/17
+  ML conf 20% AND agrees with trend          trades  17352  avgR -0.0572  win 47.9%  t(by year) -1.83  years+ 5/17
+  ML conf 20% AND disagrees with trend       trades  14236  avgR -0.0126  win 50.6%  t(by year) +0.25  years+ 7/17
+
+Split check (ML top/bottom 20%): 
+  2010-2017: trades 19043  avgR -0.0346
+  2018-2026: trades 12545  avgR -0.0409
+
+Feature importance (gain, share):
+  mom_252                 10.7%
+  vol_regime              10.1%
+  hos_taito_ratio          8.6%
+  mom_126                  8.3%
+  nwave_target_dist        7.6%
+  ich_future_twist         6.4%
+  mom_63                   6.0%
+  wy_range_width           5.8%
+  fib_depth                5.0%
+  ich_tk                   4.3%
+  hos_bars_since_pivot     4.2%
+  ich_below_bot            3.6%
+  ich_above_top            3.4%
+  ich_chikou               3.3%
+  mom_21                   3.1%
+  wy_pos_in_range          3.0%
+  ich_kij_slope            2.6%
+  mom_5                    2.5%
+  range_bar                1.1%
+  hos_kihon_dist           0.3%
+  swing_dir                0.2%
+  wy_spring3               0.2%
