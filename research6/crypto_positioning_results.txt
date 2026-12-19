@@ -1,0 +1,26 @@
+
+===== BTCUSDT  2020-01-01 -> 2024-12-31  days 1827  avg daily funding 0.0393%
+  buy&hold avg 7-day log return +0.98%
+  funding 3d           contra trades  79 avg +0.03%/trade  win 49.4%  p(random>=) 0.438  | 2020-22 -0.52% (n41)  2023-26 +0.62% (n38)
+  funding 3d           momo   trades  79 avg +0.14%/trade  win 51.9%  p(random>=) 0.404  | 2020-22 +0.81% (n41)  2023-26 -0.58% (n38)
+  basis                contra trades 119 avg +0.16%/trade  win 48.7%  p(random>=) 0.388  | 2020-22 -0.05% (n62)  2023-26 +0.39% (n57)
+  basis                momo   trades 119 avg -0.05%/trade  win 50.4%  p(random>=) 0.484  | 2020-22 +0.24% (n62)  2023-26 -0.36% (n57)
+  taker-buy ratio 3d   contra trades 104 avg -0.25%/trade  win 54.8%  p(random>=) 0.560  | 2020-22 -0.85% (n47)  2023-26 +0.25% (n57)
+  taker-buy ratio 3d   momo   trades 104 avg +0.24%/trade  win 45.2%  p(random>=) 0.346  | 2020-22 +0.86% (n47)  2023-26 -0.26% (n57)
+
+===== ETHUSDT  2020-01-01 -> 2024-12-31  days 1827  avg daily funding 0.0477%
+  buy&hold avg 7-day log return +1.24%
+  funding 3d           contra trades  86 avg -0.54%/trade  win 51.2%  p(random>=) 0.656  | 2020-22 -0.48% (n56)  2023-26 -0.65% (n30)
+  funding 3d           momo   trades  86 avg +0.75%/trade  win 50.0%  p(random>=) 0.240  | 2020-22 +0.76% (n56)  2023-26 +0.75% (n30)
+  basis                contra trades 124 avg -0.13%/trade  win 53.2%  p(random>=) 0.518  | 2020-22 -0.56% (n68)  2023-26 +0.39% (n56)
+  basis                momo   trades 124 avg +0.30%/trade  win 46.0%  p(random>=) 0.346  | 2020-22 +0.82% (n68)  2023-26 -0.33% (n56)
+  taker-buy ratio 3d   contra trades 118 avg +1.00%/trade  win 51.7%  p(random>=) 0.146  | 2020-22 +2.21% (n58)  2023-26 -0.17% (n60)
+  taker-buy ratio 3d   momo   trades 118 avg -0.97%/trade  win 48.3%  p(random>=) 0.820  | 2020-22 -2.16% (n58)  2023-26 +0.19% (n60)
+
+===== Funding-gated trend (AI consensus idea): long spot when 60d return > 0; variant: flat when 3d-funding percentile >= 90
+  BTCUSDT buy&hold               Sharpe all +0.77 | 2020-22 +0.37 | 2023-24 +1.79 | maxDD -145.4% (log)
+  BTCUSDT trend 60d              Sharpe all +1.07 | 2020-22 +0.84 | 2023-24 +1.49 | maxDD -91.0% (log)
+  BTCUSDT trend + funding gate   Sharpe all +1.07 | 2020-22 +0.90 | 2023-24 +1.36 | maxDD -91.0% (log)
+  ETHUSDT buy&hold               Sharpe all +0.75 | 2020-22 +0.73 | 2023-24 +0.91 | maxDD -157.5% (log)
+  ETHUSDT trend 60d              Sharpe all +0.66 | 2020-22 +0.57 | 2023-24 +0.97 | maxDD -94.4% (log)
+  ETHUSDT trend + funding gate   Sharpe all +0.85 | 2020-22 +0.85 | 2023-24 +0.93 | maxDD -78.1% (log)
