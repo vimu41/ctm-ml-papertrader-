@@ -1,0 +1,13 @@
+Tradable test: limit entry at level after swing confirmed, stop = swing origin A, target = old extreme B, cost 0.05 ATR round trip
+ level     n avgR real t(yr-cluster)  win% | avgR shuffled-null
+FIB 0.382   436    +0.079         +1.58  67.2 |             -0.008 (n 1534)
+  FIB 0.5   889    +0.047         +1.20  53.0 |             -0.010 (n 3087)
+FIB 0.618  1314    +0.019         +1.07  39.6 |             -0.018 (n 4718)
+  ctl 0.3   157    +0.177         +3.55  82.8 |             -0.020 (n 725)
+ ctl 0.44   647    +0.064         +0.94  60.1 |             +0.002 (n 2322)
+ ctl 0.56  1112    +0.050         +1.87  46.9 |             -0.023 (n 3894)
+  ctl 0.7  1565    +0.011         +0.65  31.1 |             -0.016 (n 5792)
+
+Split 2003-2014 vs 2015-2026 (avg R, all levels pooled): 0.053 0.027
+Fib levels pooled avg R: 0.039  control levels pooled: 0.041
+Gold/silver only avg R: -0.064  FX only: 0.04
