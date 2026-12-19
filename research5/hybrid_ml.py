@@ -4,7 +4,8 @@ Label: symmetric triple barrier, +2 ATR vs -2 ATR within 20 bars (long view); sh
 Walk-forward: train on all years < Y (20-bar embargo), test year Y, Y = 2010..2026. Costs 0.05 ATR per trade."""
 import pandas as pd, numpy as np, glob, os, lightgbm as lgb, warnings
 warnings.filterwarnings('ignore')
-D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','research3','data')
+D=os.environ.get('DATA',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','research3','data'))
+MINROWS=int(os.environ.get('MINROWS','1500'))
 import sys
 TPm,SLm,HOR,COST=(float(sys.argv[1]),float(sys.argv[1]),int(sys.argv[2]),0.05) if len(sys.argv)>2 else (2.0,2.0,20,0.05)
 def atr(h,l,c,n=14):
@@ -61,6 +62,11 @@ def features(d):
     for k in (5,21,63,126,252): F[f'mom_{k}']=(lr-np.roll(lr,k))/(vol*np.sqrt(k))
     F['vol_regime']=a/pd.Series(a).rolling(252).median().values
     F['range_bar']=(h-l)/a
+    if 'volume' in d.columns and (d.volume>0).mean()>0.9:
+        v=d.volume.values.astype(float); vr=v/pd.Series(v).rolling(20).mean().values
+        F['wy_vol_ratio']=vr; F['wy_effort_result']=vr/np.maximum(F['range_bar'],0.1)
+    else:
+        F['wy_vol_ratio']=np.nan; F['wy_effort_result']=np.nan
     X=pd.DataFrame(F); X.iloc[:260]=np.nan
     # label + realised R for long (short R = mirror) with entry at next open
     yl=np.full(n,np.nan); Rl=np.full(n,np.nan); Rs=np.full(n,np.nan)
@@ -88,7 +94,9 @@ def features(d):
     return X
 rows=[]
 for f in sorted(glob.glob(os.path.join(D,'*_D1.csv.gz'))):
-    X=features(pd.read_csv(f)); X['mkt']=os.path.basename(f)[:6]; rows.append(X)
+    d0=pd.read_csv(f)
+    if len(d0)<MINROWS: continue
+    X=features(d0); X['mkt']=os.path.basename(f).split('_D1')[0]; rows.append(X)
 ALL=pd.concat(rows).dropna(subset=['y']).reset_index(drop=True)
 FEATS=[c for c in ALL.columns if c not in ('y','Rl','Rs','year','t','mkt')]
 print(f"samples {len(ALL):,}  markets {ALL.mkt.nunique()}  features {len(FEATS)}")
