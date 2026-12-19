@@ -1,0 +1,35 @@
+events 1,867 markets 25  years 2001-2026  all-events avgR -0.032 win 49.0%
+OOS 2010-2026: events 1251  AUC 0.503
+  ALL pullbacks (no filter)          n  1251 avgR -0.020 win  49.6% t(yr) -1.00 years+ 9/17
+  simple filter: 126d momentum agrees n   775 avgR +0.000 win  50.6% t(yr) -0.15 years+ 9/17
+  ML top 50%                         n   626 avgR -0.015 win  49.8% t(yr) -0.17 years+ 8/17
+  ML top 30%                         n   376 avgR -0.065 win  47.3% t(yr) -0.59 years+ 7/17
+  ML top 20%                         n   251 avgR -0.024 win  49.4% t(yr) +0.04 years+ 7/17
+by market type (ML top 30%):
+        count   mean
+mkt                 
+GOLD        7 -0.727
+ETH        14 -0.583
+NASDAQ     15 -0.478
+OIL        14 -0.440
+COFFEE     13 -0.396
+CORN       12 -0.346
+DAX        21 -0.344
+SILVER      6 -0.344
+PLAT        8 -0.261
+SUGAR      19 -0.169
+TLT        14 -0.155
+XLE        14 -0.154
+COPPER     16 -0.136
+WHEAT      19 -0.065
+EEM        23 -0.055
+SP500      18 -0.012
+HSI        16 -0.011
+NIKKEI     17  0.048
+FTSE       15  0.189
+GLD        23  0.206
+SOY        14  0.273
+DOW        17  0.283
+UST10      12  0.320
+BTC        14  0.418
+NATGAS     15  0.588

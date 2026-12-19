@@ -1,0 +1,3 @@
+TSMOM 12m            2002-2009: ann +13.6%  vol 24.9%  Sharpe +0.55 | 2010-2017: ann  +7.8%  vol 19.4%  Sharpe +0.40 | 2018-2026: ann  +2.4%  vol 20.1%  Sharpe +0.12
+TSMOM 3m             2002-2009: ann +16.6%  vol 23.3%  Sharpe +0.71 | 2010-2017: ann  +2.6%  vol 19.7%  Sharpe +0.13 | 2018-2026: ann  -7.7%  vol 20.6%  Sharpe -0.38
+TSMOM blend 1/3/12m  2002-2009: ann +10.9%  vol 19.1%  Sharpe +0.57 | 2010-2017: ann  +2.8%  vol 14.9%  Sharpe +0.19 | 2018-2026: ann  -5.2%  vol 16.8%  Sharpe -0.31

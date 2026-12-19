@@ -1,0 +1,16 @@
+samples 150,521  markets 25  features 24
+
+Out-of-sample 2010-2026: AUC 0.4772  (0.500 = no skill)   base rate up-first 0.549
+
+All trades are daily signals (overlapping), R net of cost. Compare:
+  RANDOM direction every day                 trades 103758  avgR -0.0147  win 49.7%  t(by year) -5.17  years+ 2/17
+  TREND baseline: sign of 126d momentum      trades 103715  avgR -0.0212  win 49.3%  t(by year) -1.11  years+ 7/17
+  ICHIMOKU rule: above cloud & T>K (mirror)  trades  71116  avgR -0.0214  win 49.4%  t(by year) -0.91  years+ 7/17
+  ML model: top/bottom 50% confidence        trades 103758  avgR -0.0436  win 48.2%  t(by year) -1.75  years+ 5/17
+  ML model: top/bottom 20% confidence        trades  41504  avgR -0.0709  win 46.9%  t(by year) -1.64  years+ 5/17
+  ML model: top/bottom 10% confidence        trades  20752  avgR -0.0738  win 46.5%  t(by year) -1.25  years+ 8/17
+  ML model: top/bottom 5% confidence         trades  10376  avgR -0.0830  win 46.3%  t(by year) -1.47  years+ 6/17
+  ML conf 20% AND agrees with trend          trades  23609  avgR -0.0778  win 46.3%  t(by year) -1.85  years+ 8/17
+  ML conf 20% AND disagrees with trend       trades  17895  avgR -0.0271  win 49.4%  t(by year) +0.02  years+ 8/17
+
+Split check (ML top/bottom 20%): 
