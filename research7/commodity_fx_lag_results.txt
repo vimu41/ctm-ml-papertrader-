@@ -1,0 +1,16 @@
+OIL   ->USDCAD delay0 hold1d |z|>1.5: 2003-12: +10.1bp t+2.5 n295 | 2013-19: +29.3bp t+9.2 n230 | 2020-26: +13.9bp t+4.4 n224
+OIL   ->USDCAD delay0 hold5d |z|>1.5: 2003-12: +18.4bp t+2.0 n295 | 2013-19: +28.6bp t+3.9 n230 | 2020-26:  +7.8bp t+1.2 n223
+OIL   ->USDCAD delay1 hold1d |z|>1.5: 2003-12:  +2.9bp t+0.7 n295 | 2013-19:  -2.8bp t-0.9 n230 | 2020-26:  +1.5bp t+0.5 n224
+OIL   ->USDCAD delay1 hold5d |z|>1.5: 2003-12:  +8.4bp t+0.9 n295 | 2013-19:  -3.1bp t-0.5 n230 | 2020-26:  -7.4bp t-1.2 n223
+COPPER->AUDUSD delay0 hold1d |z|>1.5: 2003-12: +30.7bp t+3.5 n208 | 2013-19: +26.1bp t+6.1 n234 | 2020-26: +48.6bp t+10.0 n227
+COPPER->AUDUSD delay0 hold5d |z|>1.5: 2003-12: +65.4bp t+3.4 n208 | 2013-19: +36.1bp t+4.2 n234 | 2020-26: +63.8bp t+6.4 n227
+COPPER->AUDUSD delay1 hold1d |z|>1.5: 2003-12:  +9.9bp t+0.9 n208 | 2013-19:  +5.5bp t+1.4 n234 | 2020-26:  +5.8bp t+1.2 n227
+COPPER->AUDUSD delay1 hold5d |z|>1.5: 2003-12: +35.8bp t+1.8 n208 | 2013-19:  +1.7bp t+0.2 n234 | 2020-26:  +5.7bp t+0.6 n227
+GOLD  ->AUDUSD delay0 hold1d |z|>1.5: 2003-12:  +9.1bp t+1.2 n206 | 2013-19: +30.6bp t+7.6 n208 | 2020-26: +44.4bp t+8.4 n235
+GOLD  ->AUDUSD delay0 hold5d |z|>1.5: 2003-12: +16.7bp t+1.0 n206 | 2013-19: +32.8bp t+4.0 n208 | 2020-26: +52.1bp t+4.4 n234
+GOLD  ->AUDUSD delay1 hold1d |z|>1.5: 2003-12:  +5.8bp t+0.7 n206 | 2013-19:  -5.9bp t-1.6 n208 | 2020-26:  -1.0bp t-0.2 n235
+GOLD  ->AUDUSD delay1 hold5d |z|>1.5: 2003-12: +21.4bp t+1.1 n206 | 2013-19:  -0.2bp t-0.0 n208 | 2020-26:  -3.2bp t-0.3 n234
+COPPER->NZDUSD delay0 hold1d |z|>1.5: 2003-12: +26.2bp t+4.3 n281 | 2013-19: +23.1bp t+5.5 n234 | 2020-26: +42.3bp t+8.6 n227
+COPPER->NZDUSD delay0 hold5d |z|>1.5: 2003-12: +49.1bp t+3.6 n281 | 2013-19: +26.3bp t+2.9 n234 | 2020-26: +58.1bp t+5.6 n227
+COPPER->NZDUSD delay1 hold1d |z|>1.5: 2003-12:  +0.9bp t+0.1 n281 | 2013-19:  +2.9bp t+0.7 n234 | 2020-26: +10.1bp t+2.1 n227
+COPPER->NZDUSD delay1 hold5d |z|>1.5: 2003-12: +17.5bp t+1.3 n281 | 2013-19:  +1.4bp t+0.1 n234 | 2020-26:  +6.5bp t+0.6 n227
