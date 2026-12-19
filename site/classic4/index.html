@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTM Classic-4 Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{--bg:#0b0f14;--panel:#121820;--panel2:#18202a;--line:#243040;--ink:#e6edf3;--mute:#8b98a8;--faint:#5b6878;
+--buy:#2fbf71;--sell:#ef5350;--warn:#f5b942;--accent:#4aa3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}
+.num,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#0d131a;position:sticky;top:0;z-index:10}
+header h1{font-size:16px;margin:0}
+.meta{color:var(--mute);font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--faint);margin-right:6px;vertical-align:middle}
+.dot.live{background:var(--buy);box-shadow:0 0 6px var(--buy)}.dot.err{background:var(--sell)}
+.controls{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;align-items:center}
+button,select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+button.on{background:#223042;border-color:#35465c}
+a{color:var(--accent)}
+main{max-width:1320px;margin:0 auto;padding:14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin:0 0 8px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.kpi .v{font:600 20px/1.2 "IBM Plex Mono",monospace}.kpi .s{color:var(--mute);font-size:12px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}
+th{color:var(--mute);font-weight:500;font-size:12px;background:var(--panel);position:sticky;top:0}
+td.num,th.num{text-align:right}
+tbody tr{cursor:pointer}tbody tr:hover{background:#16202b}tbody tr.sel{background:#1b2735}
+.pos{color:var(--buy)}.neg{color:var(--sell)}.warn{color:var(--warn)}.dim{color:var(--faint)}
+.meter{position:relative;height:12px;width:150px;background:var(--panel2);border-radius:3px;overflow:hidden}
+.meter .f{position:absolute;top:0;bottom:0;left:0}
+.meter .t{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--warn)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--mute)}
+.pill.sig{color:#0b0f14;background:var(--buy);border-color:var(--buy);font-weight:600}.pill.sig.s{background:var(--sell);border-color:var(--sell)}
+.pill.near{color:var(--warn);border-color:#6b5320}.pill.roll{color:var(--faint)}
+#chart{height:540px}
+.chk{display:inline-flex;gap:3px}.chk i{width:10px;height:10px;border-radius:2px;background:#26323f;display:inline-block}.chk i.ok{background:var(--buy)}.chk i.bad{background:var(--sell)}
+.ck{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start;font-size:13px;padding:4px 0;border-bottom:1px dashed #1d2734}
+.ck .ic{width:14px;height:14px;border-radius:3px;margin-top:3px;background:#26323f}.ck .ic.ok{background:var(--buy)}.ck .ic.bad{background:var(--sell)}
+.ck small{display:block;color:var(--faint);font:12px "IBM Plex Mono",monospace}
+.row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #1d2734;padding:5px 0;font-size:13px}
+.row .k{color:var(--mute)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.lv{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.lv .k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px}.lv .v{font:600 15px "IBM Plex Mono",monospace}
+.tfs{display:flex;gap:4px;margin-bottom:8px}
+.empty{color:var(--faint);font-size:13px;padding:10px 2px}
+.note{color:var(--faint);font-size:12px;margin:10px 0 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle}
+.ic.info{background:#4aa3ff}.smch{font:600 12px "IBM Plex Mono",monospace;color:var(--mute);margin:10px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.tgl{font-size:12px;color:var(--mute);margin-left:auto;display:flex;align-items:center;gap:4px}
+.sidebig{display:inline-block;font:700 13px "IBM Plex Mono",monospace;padding:2px 8px;border-radius:4px;margin-right:6px;color:#0b0f14}
+.sidebig.b{background:var(--buy)}.sidebig.s{background:var(--sell)}.sidebig.w{background:#3b4b60;color:#cfd8e3}
+.newsflag{color:var(--warn);font-size:11px;margin-left:4px}
+
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.banner{max-width:1320px;margin:10px auto 0;padding:8px 14px;border:1px solid #6b5320;background:#1d1708;color:#f5d58a;border-radius:8px;font-size:12.5px}
+.board td{cursor:pointer}
+.tag{font:600 11px "IBM Plex Mono",monospace;padding:1px 6px;border-radius:4px;background:#1b2735;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="dot"></span><h1>CTM Classic-4 Desk</h1>
+  <span class="meta">Fibonacci · Ichimoku · Elliott · Wyckoff — live Deriv feed</span>
+  <div class="controls">
+    <div class="tabs" id="groups"></div>
+    <div class="tabs" id="styles"></div>
+    <span class="meta" id="status">Connecting…</span>
+  </div>
+</header>
+<div class="banner">⚠ Learning tool, demo only. Backtest of exactly these rules (H1, 1 year, 11 Deriv indices, 2,044 trades): <b>+0.01R per trade = no edge</b>. Deriv synthetics are random-number generated. Use this to see how the theories mark the chart — not as a money signal.</div>
+<main>
+  <section>
+    <div class="card"><h2 id="tblTitle">Markets</h2><div class="scroll">
+      <table><thead><tr><th>Market</th><th class="num">Price</th><th>Mode</th><th>Ichimoku</th><th class="num">Fib %</th><th>Checklist</th><th>Status</th><th class="num">Entry</th><th class="num">SL</th><th class="num">TP</th><th class="num">R:R</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="11" class="empty">loading…</td></tr></tbody></table></div></div>
+    <div class="card" style="margin-top:12px"><h2>Signals board · all markets · scalp (M5) / day (H1) / swing (D1)</h2><div class="scroll">
+      <table class="board"><thead><tr><th>Style</th><th>Market</th><th>Status</th><th>Mode</th><th class="num">Entry</th><th class="num">SL</th><th class="num">TP</th><th class="num">Score</th></tr></thead>
+      <tbody id="board"><tr><td colspan="8" class="empty">scanning…</td></tr></tbody></table></div>
+      <p class="note">“Setup” = checklist 6/7 ready, waiting for the wave-3 break of B (entry level shown). “Signal” = 7/7 on the last closed bar.</p></div>
+  </section>
+  <section>
+    <div class="card"><h2 id="chTitle">Chart</h2><div id="chart"></div>
+      <div class="legend"><span><i style="background:#4aa3ff"></i>Tenkan</span><span><i style="background:#f5b942"></i>Kijun</span><span><i style="background:#2fbf71"></i>Span A</span><span><i style="background:#ef5350"></i>Span B</span><span><i style="background:#c792ea"></i>ZigZag A·B·C</span></div>
+      <div class="levels"><div class="lv"><div class="k">Entry</div><div class="v" id="lvE">–</div></div><div class="lv"><div class="k">Stop loss</div><div class="v neg" id="lvS">–</div></div><div class="lv"><div class="k">Take profit (N)</div><div class="v pos" id="lvT">–</div></div></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h2 id="ckTitle">Checklist</h2><div id="checks"><div class="empty">–</div></div></div>
+  </section>
+</main>
+<script>
+const URLS=['wss://ws.derivws.com/websockets/v3?app_id=1089','wss://api.derivws.com/trading/v1/options/ws/public'];
+const GROUPS={
+ 'Forex':['frxEURUSD','frxGBPUSD','frxUSDJPY','frxAUDUSD','frxUSDCAD','frxUSDCHF','frxNZDUSD','frxEURGBP','frxEURJPY','frxXAUUSD'],
+ 'Volatility 10':['R_10','R_25','R_50','R_75','R_100','1HZ10V','1HZ25V','1HZ50V','1HZ75V','1HZ100V'],
+ 'Boom/Crash 6':['BOOM300N','BOOM500','BOOM1000','CRASH300N','CRASH500','CRASH1000'],
+ 'Step 5':['stpRNG','stpRNG2','stpRNG3','stpRNG4','stpRNG5']};
+const NAMES={R_10:'Volatility 10',R_25:'Volatility 25',R_50:'Volatility 50',R_75:'Volatility 75',R_100:'Volatility 100','1HZ10V':'Vol 10 (1s)','1HZ25V':'Vol 25 (1s)','1HZ50V':'Vol 50 (1s)','1HZ75V':'Vol 75 (1s)','1HZ100V':'Vol 100 (1s)',
+ BOOM300N:'Boom 300',BOOM500:'Boom 500',BOOM1000:'Boom 1000',CRASH300N:'Crash 300',CRASH500:'Crash 500',CRASH1000:'Crash 1000',stpRNG:'Step 100',stpRNG2:'Step 200',stpRNG3:'Step 300',stpRNG4:'Step 400',stpRNG5:'Step 500'};
+const nm=s=>NAMES[s]||s.replace('frx','');
+const STYLES={'Scalp M5':300,'Day H1':3600,'Swing D1':86400};
+let group='Boom/Crash 6', style='Day H1', ws, ui=0, reqId=1, pending={}, st={}, selected=null, chart, cs, lines=[], extra=[];
+const $=q=>document.querySelector(q);
+
+// ---------- strategy (same rules as classic4/strategy.py and CTM_Classic4_EA.mq5)
+function atrArr(B){const a=new Array(B.length).fill(NaN);for(let i=14;i<B.length;i++){let s=0;for(let k=i-13;k<=i;k++){const pc=B[k-1].c;s+=Math.max(B[k].h-B[k].l,Math.abs(B[k].h-pc),Math.abs(B[k].l-pc));}a[i]=s/14;}return a;}
+function mid(B,i,n){let hh=-Infinity,ll=Infinity;for(let k=i-n+1;k<=i;k++){hh=Math.max(hh,B[k].h);ll=Math.min(ll,B[k].l);}return (hh+ll)/2;}
+function evaluate(B){
+  const n=B.length; if(n<160) return null; const a=atrArr(B);
+  const piv=[]; let d=0,ei=0,ep=0;
+  for(let i=14;i<n;i++){const b=B[i];
+    if(d===0){ei=i;ep=b.h;d=1;continue;}
+    if(d===1){if(b.h>ep){ei=i;ep=b.h;}else if(ep-b.l>=3*a[i]){piv.push({i:ei,p:ep,t:1});d=-1;ei=i;ep=b.l;}}
+    else{if(b.l<ep){ei=i;ep=b.l;}else if(b.h-ep>=3*a[i]){piv.push({i:ei,p:ep,t:-1});d=1;ei=i;ep=b.h;}}}
+  const t=n-1, A=a[t], c=B[t].c, cp=B[t-1].c;
+  const ten=mid(B,t,9), kij=mid(B,t,26), sa=(mid(B,t-26,9)+mid(B,t-26,26))/2, sb=mid(B,t-26,52), top=Math.max(sa,sb), bot=Math.min(sa,sb);
+  let rh=-Infinity,rl=Infinity; for(let k=t-60;k<t;k++){rh=Math.max(rh,B[k].h);rl=Math.min(rl,B[k].l);}
+  const width=(rh-rl)/A, R={A,c,ten,kij,top,bot,rh,rl,width,piv,a,mode:width>=8?'trend':'range',status:'wait',side:null,entry:null,sl:null,tp:null,fib:null,score:0,checks:[]};
+  R.cloud=c>top?'above':c<bot?'below':'inside';
+  if(width<8){
+    const L=B[t].l<rl&&c>rl, S=B[t].h>rh&&c<rh;
+    R.checks=[{n:'Market in a range (60-bar range < 8 ATR) — Wyckoff mode',ok:true,i:`range ${width.toFixed(1)} ATR · ${f(rl)} – ${f(rh)}`},
+      {n:'Spring: low swept below the range low',ok:B[t].l<rl,i:`low ${f(B[t].l)} vs ${f(rl)}`},{n:'…and closed back inside (spring confirmed)',ok:L,i:`close ${f(c)}`},
+      {n:'Upthrust: high swept above the range high',ok:B[t].h>rh,i:`high ${f(B[t].h)} vs ${f(rh)}`},{n:'…and closed back inside (upthrust confirmed)',ok:S,i:''},
+      {n:'Ichimoku context (info)',ok:null,i:`price ${R.cloud} cloud · Tenkan ${ten>kij?'>':'<'} Kijun`},{n:'Target = other side of the range',ok:L||S,i:`TP ${f(L?rh:rl)}`}];
+    R.score=L||S?7:(B[t].l<rl||B[t].h>rh?4:2);
+    if(L){Object.assign(R,{status:'signal',side:'BUY',entry:c,sl:B[t].l-0.25*A,tp:rh,mode:'spring'});}
+    if(S){Object.assign(R,{status:'signal',side:'SELL',entry:c,sl:B[t].h+0.25*A,tp:rl,mode:'upthrust'});}
+    return R;
+  }
+  if(piv.length<3){R.checks=[{n:'Waiting for 3 confirmed swings',ok:false,i:''}];return R;}
+  const [P,Q,S3]=piv.slice(-3); const up=P.t===-1&&Q.t===1&&S3.t===-1, dn=P.t===1&&Q.t===-1&&S3.t===1;
+  const side=up?'BUY':dn?'SELL':null; R.ABC=[P,Q,S3];
+  if(!side){R.checks=[{n:'Swing sequence A-B-C not aligned yet',ok:false,i:''}];return R;}
+  const H=Math.abs(Q.p-P.p), fib=H>0?Math.abs(Q.p-S3.p)/H:0; R.fib=fib;
+  const c1=width>=8, c3=fib>=0.382&&fib<=0.786, c4=up?S3.p>P.p:S3.p<P.p, c5=up?c>top:c<bot, c6=up?ten>kij:ten<kij, c7=up?(c>Q.p&&cp<=Q.p):(c<Q.p&&cp>=Q.p);
+  const sl=up?S3.p-0.25*A:S3.p+0.25*A, tp=up?S3.p+(Q.p-P.p):S3.p-(P.p-Q.p);
+  R.checks=[{n:'Trending market (Wyckoff: not inside a tight range)',ok:c1,i:`60-bar range ${width.toFixed(1)} ATR (need ≥ 8)`},
+    {n:`Elliott A-B-C swing (${up?'up':'down'}): wave 1 then wave 2`,ok:true,i:`A ${f(P.p)} · B ${f(Q.p)} · C ${f(S3.p)}`},
+    {n:'Fibonacci: wave 2 retraced 38.2% – 78.6%',ok:c3,i:`retrace ${(fib*100).toFixed(1)}%`},
+    {n:`Elliott rule: wave 2 did not pass the start of wave 1`,ok:c4,i:`C ${f(S3.p)} vs A ${f(P.p)}`},
+    {n:`Ichimoku: price ${up?'above':'below'} the cloud`,ok:c5,i:`cloud ${f(bot)} – ${f(top)}`},
+    {n:`Ichimoku: Tenkan ${up?'>':'<'} Kijun`,ok:c6,i:`T ${f(ten)} · K ${f(kij)}`},
+    {n:'Trigger: bar closed through B (wave-3 start)',ok:c7,i:`B ${f(Q.p)} · close ${f(c)}`}];
+  R.score=[c1,true,c3,c4,c5,c6,c7].filter(Boolean).length; R.side=side; R.sl=sl; R.tp=tp;
+  if(R.score===7){R.status='signal';R.entry=c;}
+  else if(R.score===6&&!c7&&(up?c<Q.p:c>Q.p)){R.status='setup';R.entry=Q.p;}
+  return R;
+}
+function f(x){if(x==null||!isFinite(x))return'–';const ax=Math.abs(x);return x.toFixed(ax>=1000?2:ax>=10?3:5);}
+
+// ---------- feed
+function send(req){return new Promise((res,rej)=>{const id=reqId++;pending[id]={res,rej};ws.send(JSON.stringify(Object.assign(req,{req_id:id})));setTimeout(()=>{if(pending[id]){delete pending[id];rej(new Error('timeout'));}},20000);});}
+function connect(){return new Promise(res=>{ws=new WebSocket(URLS[ui%URLS.length]);ws.onopen=()=>res();ws.onerror=()=>{};
+  ws.onclose=()=>{ui++;setStatus('Reconnecting…','err');setTimeout(()=>connect().then(loop),4000);};
+  ws.onmessage=ev=>{const m=JSON.parse(ev.data);const p=pending[m.req_id];if(!p)return;delete pending[m.req_id];m.error?p.rej(new Error(m.error.message)):p.res(m);};});}
+const candles=(s,g,n)=>send({ticks_history:s,style:'candles',granularity:g,count:n,end:'latest'}).then(m=>(m.candles||[]).map(c=>({t:+c.epoch,o:+c.open,h:+c.high,l:+c.low,c:+c.close})));
+async function load(s,g){const B=await candles(s,g,500);const now=Date.now()/1000;const closed=B.filter(b=>b.t+g<=now);return {B,closed,R:evaluate(closed),price:B.length?B[B.length-1].c:null};}
+
+// ---------- UI
+function setStatus(t,c){$('#status').textContent=t;$('#dot').className='dot '+c;}
+function tabs(){ $('#groups').innerHTML=Object.keys(GROUPS).map(k=>`<button class="${k===group?'on':''}" data-g="${k}">${k}</button>`).join('');
+  $('#styles').innerHTML=Object.keys(STYLES).map(k=>`<button class="${k===style?'on':''}" data-s="${k}">${k}</button>`).join('');
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{group=b.dataset.g;selected=null;tabs();refresh();});
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{style=b.dataset.s;selected=null;tabs();refresh();});}
+function chk(R){return '<span class="chk">'+(R.checks||[]).map(c=>`<i class="${c.ok===true?'ok':c.ok===false?'bad':''}"></i>`).join('')+'</span>';}
+function pill(R){if(!R)return'<span class="pill">–</span>';if(R.status==='signal')return`<span class="pill sig ${R.side==='SELL'?'s':''}">${R.side} SIGNAL</span>`;if(R.status==='setup')return`<span class="pill near">${R.side} setup</span>`;return'<span class="pill">wait</span>';}
+function rr(R){if(!R||R.entry==null||R.sl==null)return'–';const r=Math.abs(R.tp-R.entry)/Math.abs(R.entry-R.sl);return isFinite(r)?r.toFixed(2):'–';}
+function renderTable(){const rows=GROUPS[group].map(s=>{const x=st[s];if(!x)return`<tr><td>${nm(s)}</td><td colspan="10" class="dim">loading…</td></tr>`;if(x.err)return`<tr><td>${nm(s)}</td><td colspan="10" class="neg">${x.err}</td></tr>`;const R=x.R;
+  return `<tr data-s="${s}" class="${s===selected?'sel':''}"><td>${nm(s)}</td><td class="num">${f(x.price)}</td><td><span class="tag">${R?R.mode:'–'}</span></td><td>${R?R.cloud+' · T'+(R.ten>R.kij?'>':'<')+'K':'–'}</td><td class="num">${R&&R.fib!=null?(R.fib*100).toFixed(0):'–'}</td><td>${R?chk(R)+' '+R.score+'/7':'–'}</td><td>${pill(R)}</td><td class="num">${R?f(R.entry):'–'}</td><td class="num neg">${R&&R.status!=='wait'?f(R.sl):'–'}</td><td class="num pos">${R&&R.status!=='wait'?f(R.tp):'–'}</td><td class="num">${R&&R.status!=='wait'?rr(R):'–'}</td></tr>`;});
+  $('#rows').innerHTML=rows.join(''); $('#tblTitle').textContent=`${group} · ${style}`;
+  document.querySelectorAll('#rows tr[data-s]').forEach(tr=>tr.onclick=()=>{selected=tr.dataset.s;renderTable();show(selected);});}
+function show(s){const x=st[s];if(!x||!x.R)return;const R=x.R;$('#chTitle').textContent=`${nm(s)} · ${style}`;
+  if(!chart){chart=LightweightCharts.createChart($('#chart'),{layout:{background:{color:'#121820'},textColor:'#8b98a8'},grid:{vertLines:{color:'#1b2430'},horzLines:{color:'#1b2430'}},timeScale:{timeVisible:true},rightPriceScale:{borderColor:'#243040'}});
+    cs=chart.addCandlestickSeries({upColor:'#2fbf71',downColor:'#ef5350',wickUpColor:'#2fbf71',wickDownColor:'#ef5350',borderVisible:false});}
+  extra.forEach(e=>chart.removeSeries(e));extra=[];lines.forEach(l=>cs.removePriceLine(l));lines=[];
+  const B=x.closed; cs.setData(B.map(b=>({time:b.t,open:b.o,high:b.h,low:b.l,close:b.c})));
+  const mk=(col,fn,shift=0)=>{const s2=chart.addLineSeries({color:col,lineWidth:1,priceLineVisible:false,lastValueVisible:false});const pts=[];const g=B.length>1?B[1].t-B[0].t:3600;
+    for(let i=60;i<B.length;i++){const v=fn(i);if(isFinite(v))pts.push({time:B[i].t+shift*g,value:v});}s2.setData(pts);extra.push(s2);};
+  mk('#4aa3ff',i=>mid(B,i,9));mk('#f5b942',i=>mid(B,i,26));mk('#2fbf71',i=>(mid(B,i,9)+mid(B,i,26))/2,26);mk('#ef5350',i=>mid(B,i,52),26);
+  const zz=chart.addLineSeries({color:'#c792ea',lineWidth:2,priceLineVisible:false,lastValueVisible:false});zz.setData(R.piv.slice(-8).map(p=>({time:B[p.i].t,value:p.p})));extra.push(zz);
+  if(R.ABC){zz.setMarkers(R.ABC.map((p,k)=>({time:B[p.i].t,position:p.t===1?'aboveBar':'belowBar',color:'#c792ea',shape:'circle',text:'ABC'[k]})));
+    const [P,Q]=R.ABC;[0.382,0.5,0.618,0.786].forEach(fl=>lines.push(cs.createPriceLine({price:Q.p-(Q.p-P.p)*fl,color:'#5b6878',lineWidth:1,lineStyle:2,title:'fib '+(fl*100).toFixed(1)})));}
+  if(R.status!=='wait'){lines.push(cs.createPriceLine({price:R.entry,color:'#4aa3ff',lineWidth:2,title:'entry'}));lines.push(cs.createPriceLine({price:R.sl,color:'#ef5350',lineWidth:2,title:'SL'}));lines.push(cs.createPriceLine({price:R.tp,color:'#2fbf71',lineWidth:2,title:'TP (N)'}));}
+  if(R.mode!=='trend'||R.width<8){lines.push(cs.createPriceLine({price:R.rh,color:'#f5b942',lineWidth:1,lineStyle:1,title:'range high'}));lines.push(cs.createPriceLine({price:R.rl,color:'#f5b942',lineWidth:1,lineStyle:1,title:'range low'}));}
+  chart.timeScale().fitContent();
+  $('#lvE').textContent=R.status!=='wait'?f(R.entry):'–';$('#lvS').textContent=R.status!=='wait'?f(R.sl):'–';$('#lvT').textContent=R.status!=='wait'?f(R.tp):'–';
+  $('#ckTitle').textContent=`Checklist · ${nm(s)} ${R.side||''} · ${R.score}/7`;
+  $('#checks').innerHTML=R.checks.map(c=>`<div class="ck"><span class="ic ${c.ok===true?'ok':c.ok===false?'bad':'info'}"></span><div>${c.n}<small>${c.i||''}</small></div></div>`).join('');}
+async function refresh(){const g=STYLES[style];setStatus('Updating…','');for(const s of GROUPS[group]){try{st[s]=await load(s,g);}catch(e){st[s]={err:e.message};}renderTable();}
+  if(!selected){selected=GROUPS[group].find(s=>st[s]&&st[s].R&&st[s].R.status!=='wait')||GROUPS[group][0];renderTable();}show(selected);setStatus('Live · Deriv feed · '+new Date().toLocaleTimeString(),'live');}
+async function scanBoard(){const out=[];for(const [sty,g] of Object.entries(STYLES))for(const s of Object.values(GROUPS).flat()){try{const x=await load(s,g);if(x.R&&x.R.status!=='wait')out.push({sty,s,R:x.R});}catch(e){}}
+  out.sort((a,b)=>(a.R.status==='signal'?0:1)-(b.R.status==='signal'?0:1));
+  $('#board').innerHTML=out.length?out.map(o=>`<tr data-s="${o.s}" data-st="${o.sty}"><td><span class="tag">${o.sty}</span></td><td>${nm(o.s)}</td><td>${pill(o.R)}</td><td>${o.R.mode}</td><td class="num">${f(o.R.entry)}</td><td class="num neg">${f(o.R.sl)}</td><td class="num pos">${f(o.R.tp)}</td><td class="num">${o.R.score}/7</td></tr>`).join(''):'<tr><td colspan="8" class="empty">No signals or setups right now.</td></tr>';
+  document.querySelectorAll('#board tr[data-s]').forEach(tr=>tr.onclick=()=>{const s=tr.dataset.s;group=Object.keys(GROUPS).find(k=>GROUPS[k].includes(s));style=tr.dataset.st;selected=s;tabs();refresh();});}
+async function loop(){await refresh();await scanBoard();}
+tabs();connect().then(loop);setInterval(refresh,60000);setInterval(scanBoard,300000);
+</script>
+</body>
+</html>
