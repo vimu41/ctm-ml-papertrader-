@@ -1,6 +1,6 @@
 # CTM crypto paper trading (experimental)
 
-Started 2026-11-15 18:50 UTC · last run 2026-12-26 05:07 UTC
+Started 2026-11-15 18:50 UTC · last run 2026-12-26 06:07 UTC
 
 | Metric | Value |
 |---|---|
@@ -10,5 +10,10 @@ Started 2026-11-15 18:50 UTC · last run 2026-12-26 05:07 UTC
 | Average R per trade | -0.244 (backtest: about +0.07) |
 | Total R | -1.71 |
 | Worst drawdown | -4.45 R |
-| Open trades | 0 |
+| Open trades | 1 |
 
+## Open trades
+
+| Coin | Entry (UTC) | Entry | SL | TP | Pred |
+|---|---|---|---|---|---|
+| ADAUSDT | 2026-12-26 06:00 | 0.1279 | 0.12542857 | 0.13284286 | 0.201 |
