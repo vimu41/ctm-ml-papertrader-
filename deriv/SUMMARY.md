@@ -1,20 +1,21 @@
 # Deriv CV 01 — ICT OTE paper bot (volatility indices, risk 1 ATR : target 1.5 ATR)
 
-Started 2026-11-28 08:20 UTC · last run 2026-12-27 14:11 UTC
+Started 2026-11-28 08:20 UTC · last run 2026-12-27 15:08 UTC
 
 | Metric | Value |
 |---|---|
-| Paper balance | $9,574.04 |
-| Closed trades | 36 |
+| Paper balance | $9,549.38 |
+| Closed trades | 37 |
 | Win rate | 22% (backtest 46.7%, break-even ~41%) |
-| Average R | -0.482 (backtest +0.137, out-of-sample -0.06) |
-| t-stat | -2.78 (2.0 needed; ~330 trades for a fair verdict) |
-| Open trades | 1 |
+| Average R | -0.496 (backtest +0.137, out-of-sample -0.06) |
+| t-stat | -2.94 (2.0 needed; ~330 trades for a fair verdict) |
+| Open trades | 0 |
 
-**Forward-test status:** collecting data: 36/150 trades to the first checkpoint
+**Forward-test status:** collecting data: 37/150 trades to the first checkpoint
 
 Pre-set checkpoints (decided 28 Nov 2026, before any forward trade): at 150 trades continue only if average R > 0 and win > 41%; at 330 trades the edge counts as real only if t >= 2. Costs include 0.03R spread and overnight swap at 7.5%/yr.
 
+- R_100 BUY 2026-12-27 13:00 → SL -1.03R $-24.66
 - 1HZ75V BUY 2026-12-25 19:00 → SL -1.044R $-25.06
 - 1HZ10V SELL 2026-12-22 17:00 → SL -1.03R $-24.78
 - R_75 SELL 2026-12-20 02:00 → SL -1.03R $-24.84
@@ -34,4 +35,3 @@ Pre-set checkpoints (decided 28 Nov 2026, before any forward trade): at 150 trad
 - 1HZ10V SELL 2026-12-08 11:00 → SL -1.03R $-25.13
 - R_25 BUY 2026-12-08 04:00 → SL -1.03R $-25.33
 - 1HZ10V SELL 2026-12-08 07:00 → SL -1.03R $-25.26
-- 1HZ10V SELL 2026-12-07 21:00 → SL -1.141R $-28.05
