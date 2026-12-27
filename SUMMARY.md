@@ -1,6 +1,6 @@
 # CTM ML v3 paper trading - live forward test (risk 1 ATR, target 1.5 ATR)
 
-Started 2026-11-10 04:10 UTC · last run 2026-12-27 19:09 UTC
+Started 2026-11-10 04:10 UTC · last run 2026-12-27 20:07 UTC
 
 | Metric | Value |
 |---|---|
