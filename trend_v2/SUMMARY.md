@@ -1,10 +1,10 @@
 # Gold + Crypto daily trend paper bot — v2 (portfolio-level risk, fixed accounting)
 
-Started 2026-12-07 · last run 2026-12-30 23:09 UTC · paper balance **$10,017.16** (start $10,000)
+Started 2026-12-07 · last run 2026-12-31 00:09 UTC · paper balance **$10,017.31** (start $10,000)
 
 | Market | Weight (x balance) | Direction |
 |---|---|---|
-| BTCUSD | -0.018 | SHORT |
+| BTCUSD | -0.036 | SHORT |
 | ETHUSD | -0.018 | SHORT |
 | XAUUSD | -0.099 | SHORT |
 | XAGUSD | -0.054 | SHORT |
