@@ -1,29 +1,18 @@
 {
- "balance": 9782.47,
- "open": {
-  "XRPUSDT": {
-   "signal_t": 1798779600,
-   "entry_t": 1798783200,
-   "entry": 0.7418,
-   "sl": 0.73284286,
-   "tp": 0.75971429,
-   "risk_px": 0.008957142857142854,
-   "pred": 0.266,
-   "risk_usd": 24.62
-  }
- },
+ "balance": 9753.77,
+ "open": {},
  "last_bar": {
-  "BTCUSDT": 1798837200,
-  "ETHUSDT": 1798837200,
-  "SOLUSDT": 1798837200,
-  "BNBUSDT": 1798837200,
-  "XRPUSDT": 1798837200,
-  "ADAUSDT": 1798837200,
-  "DOGEUSDT": 1798837200,
-  "AVAXUSDT": 1798837200,
-  "LINKUSDT": 1798837200,
-  "LTCUSDT": 1798837200
+  "BTCUSDT": 1798840800,
+  "ETHUSDT": 1798840800,
+  "SOLUSDT": 1798840800,
+  "BNBUSDT": 1798840800,
+  "XRPUSDT": 1798840800,
+  "ADAUSDT": 1798840800,
+  "DOGEUSDT": 1798840800,
+  "AVAXUSDT": 1798840800,
+  "LINKUSDT": 1798840800,
+  "LTCUSDT": 1798840800
  },
  "started": "2026-11-15 18:50",
- "last_run": "2027-01-01 22:08"
+ "last_run": "2027-01-01 23:08"
 }
